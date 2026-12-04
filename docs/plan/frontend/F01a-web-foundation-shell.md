@@ -27,13 +27,13 @@ Deliver the navigable operator command center shell (`web/`) with strict TypeScr
 - Provides `useAuth()`, `apiClient`, `formatBstTimestamp(isoUtc)`, `StateBoundary` (handling `loading`, `empty`, `error`, `degraded`, `data`), and semantic-token-only layout (`F01b` drops in the official GitHub theme).
 
 ## Tasks
-- [ ] Initialize `web/` with Vite, React 19, TypeScript (`strict: true`), Tailwind CSS, TanStack Query, React Router, Lucide icons, Vitest + React Testing Library.
-- [ ] Install shadcn/ui primitives (`button`, `card`, `badge`, `table`, `tabs`, `dialog`, `alert`, `select`, `separator`, `tooltip`, `scroll-area`) using semantic tokens only (no hard-coded hex/RGB colors anywhere in TSX/CSS).
-- [ ] Implement `web/src/lib/time.ts` converting UTC ISO timestamps to Bangladesh Standard Time (`UTC+06:00`, displaying e.g. `2026-12-03 02:01:00 BST (+06:00)`).
-- [ ] Implement `web/src/lib/auth-context.tsx` with the 6 seeded roles (`sre`, `platform_engineer`, `service_owner`, `engineering_manager`, `viewer`, `security_reviewer`) calling `POST /auth/switch-role` (or mock equivalent when `VITE_USE_MOCKS=true`) and attaching `Authorization: Bearer <token>`.
-- [ ] Implement `web/src/lib/api-client.ts` & `web/src/lib/mock-data.ts` covering all 14 mandated §11 endpoints and §12 error parsing (`error`, `message`, `detail`).
-- [ ] Implement `web/src/app/AppShell.tsx` with sidebar navigation for all views (`Overview`, `Service Map`, `Incidents`, `Plans & Approvals`, `Agent Control`, `Verification`, `Scenario Lab`, `Platform Health`, `Learning & Audit`, `Notifications`, `Extensions`), role badge, active autonomy/kill-switch indicator, and degraded-mode global banner.
-- [ ] Write `web/tests/shell.test.tsx` verifying role switching, BST formatting, semantic state views, and navigation rendering.
+- [x] Initialize `web/` with Vite, React 19, TypeScript (`strict: true`), Tailwind CSS, TanStack Query, React Router, Lucide icons, Vitest + React Testing Library.
+- [x] Install shadcn/ui primitives (`button`, `card`, `badge`, `table`, `tabs`, `dialog`, `alert`, `select`, `separator`, `tooltip`, `scroll-area`) using semantic tokens only (no hard-coded hex/RGB colors anywhere in TSX/CSS).
+- [x] Implement `web/src/lib/time.ts` converting UTC ISO timestamps to Bangladesh Standard Time (`UTC+06:00`, displaying e.g. `2026-12-03 02:01:00 BST (+06:00)`).
+- [x] Implement `web/src/lib/auth-context.tsx` with the 6 seeded roles (`sre`, `platform_engineer`, `service_owner`, `engineering_manager`, `viewer`, `security_reviewer`) calling `POST /auth/switch-role` (or mock equivalent when `VITE_USE_MOCKS=true`) and attaching `Authorization: Bearer <token>`.
+- [x] Implement `web/src/lib/api-client.ts` & `web/src/lib/mock-data.ts` covering all 14 mandated §11 endpoints and §12 error parsing (`error`, `message`, `detail`).
+- [x] Implement `web/src/app/AppShell.tsx` with sidebar navigation for all views (`Overview`, `Service Map`, `Incidents`, `Plans & Approvals`, `Agent Control`, `Verification`, `Scenario Lab`, `Platform Health`, `Learning & Audit`, `Notifications`, `Extensions`), role badge, active autonomy/kill-switch indicator, and degraded-mode global banner.
+- [x] Write `web/tests/shell.test.tsx` verifying role switching, BST formatting, semantic state views, and navigation rendering.
 
 ## Done when
 - `pnpm --dir web exec tsc --noEmit` exits `0`
