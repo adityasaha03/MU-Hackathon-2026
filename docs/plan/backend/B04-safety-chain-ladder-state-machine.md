@@ -34,7 +34,7 @@ Make illegal §9 incident transitions impossible by construction, build the orde
 ## Tasks
 - [x] Implement `app/core/domain/state_machine.py` covering all 10 §9 statuses and illegal-transition refusals (`VERIFICATION_REQUIRED`, `INVALID_STATE_TRANSITION`), keeping `processing_status` separate from `decision_status`.
 - [x] Implement `app/core/policies/safety_chain.py` as composable Chain of Responsibility handlers in exact §19 order (`human_recency` <=30 min -> `emergency` declared pattern/change-record ID, NOT bare word `"hotfix"` -> `self_heal_ownership` -> `sync_window` -> `idempotency` -> `blast_radius` -> `autonomy_level` L0–L3 -> `approval`). Every refusal returns `(guard_name, code, message, detail, evidence)`.
-- [ ] Implement `app/core/policies/recovery_ladder.py` & `app/core/stages/decide.py` enforcing ladder order, `idempotency_class`, and `reversibility` on every action.
+- [x] Implement `app/core/policies/recovery_ladder.py` & `app/core/stages/decide.py` enforcing ladder order, `idempotency_class`, and `reversibility` on every action.
 - [ ] Implement `app/core/stages/remediate_saga.py` modeling R11 Saga steps (`safety_checkpoint -> revert_pr -> approval_ci -> merge_sync -> verify`) with reverse-order compensation commands (`close_pr`, `compensating_pr`) and Flux 10-minute silent regression / Argo sync-window prediction.
 - [ ] Implement `app/core/stages/verify.py` separating `cause_removed` from `symptom_resolved`, checking hold period + coverage, and detecting Case M metastable retry storms.
 - [ ] Write complete unit test suites for all legal/illegal state transitions, all 8 safety guards (Cases F, G, H, L0–L3), Saga compensation order, and Case M verification hold.
