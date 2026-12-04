@@ -43,7 +43,7 @@ Freeze all pure domain data structures, 10 mandatory hexagonal `Protocol` interf
   - Domain error classes mapping 1:1 to §12 `ErrorCode` (`INVALID_INPUT`, `NOT_FOUND`, `FORBIDDEN`, `APPROVAL_REQUIRED`, `INVALID_STATE_TRANSITION`, `RECENT_HUMAN_CHANGE`, `SELF_HEAL_CONFLICT`, `VERIFICATION_REQUIRED`, `DEPENDENCY_UNAVAILABLE`).
 
 ## Tasks
-- [ ] Implement `app/core/domain/enums.py` with every enum from PS §§3, 6, 9, 19, 20 and 6 roles (`Q-007`).
+- [x] Implement `app/core/domain/enums.py` with every enum from PS §§3, 6, 9, 19, 20 and 6 roles (`Q-007`).
 - [ ] Implement `app/core/domain/models.py` with pure frozen/structured dataclasses for `ServiceNode`, `RequestObservation`, `MetricSeries`, `LogLine`, `TraceSpan`, `QueryRecord`, `ConfigRevision`, `SLOConfig`, `SLOResult`, `Incident`, `Attribution`, `BlastRadius`, `RemediationPlan`, `RemediationAction`, `ApprovalRecord`, `VerificationRecord`, `TrajectoryStep`, `EvidenceGap`, `OperatorCorrection`. Include UTC normalization helper (`to_utc`, `to_bst_iso`) using stdlib `zoneinfo`/`timezone`.
 - [ ] Implement `app/core/domain/errors.py` with typed domain exceptions carrying `(code, message, detail, http_status)`.
 - [ ] Implement `app/core/events/types.py` with `DomainEvent` covering all minimum PS §9 event types and stage metadata.
