@@ -26,10 +26,10 @@ Implement the Operations Overview and Service Dependency Map pages using semanti
 - Enforces role visibility: `PUT /slo/{service}` edit action enabled only for `platform_engineer` (others see read-only view).
 
 ## Tasks
-- [ ] Implement `OverviewPage.tsx` showing per-service honest SLI (`success / eligible`), exclusion counts & overlaps, counterfactual SLI without each exclusion, canary/shed rates, 30d error budget remaining, and all 4 paired burn tiers (`1h+5m`, `6h+30m`, `24h+2h`, `72h+6h`).
-- [ ] Implement `SloEditorDialog.tsx` calling `PUT /slo/{service}` (with `platform_engineer` RBAC guard) to update objective/window/exclusions and reflect immediate recomputation.
-- [ ] Implement `ServiceMapPage.tsx` rendering Kolapata Pay 8-service (and 22-service Scenario O) directed dependency graph, edge-path vs off-path badges, control-plane objects, and blast-radius/retry-amplification overlays.
-- [ ] Wire routes in `web/src/app/App.tsx` and write `web/tests/overview-and-map.test.tsx` covering loading/empty/error states, 4-tier burn display, and `platform_engineer` SLO edit.
+- [x] Implement `OverviewPage.tsx` showing per-service honest SLI (`success / eligible`), exclusion counts & overlaps, counterfactual SLI without each exclusion, canary/shed rates, 30d error budget remaining, and all 4 paired burn tiers (`1h+5m`, `6h+30m`, `24h+2h`, `72h+6h`).
+- [x] Implement `SloEditorDialog.tsx` calling `PUT /slo/{service}` (with `platform_engineer` RBAC guard) to update objective/window/exclusions and reflect immediate recomputation.
+- [x] Implement `ServiceMapPage.tsx` rendering Kolapata Pay 8-service (and 22-service Scenario O) directed dependency graph, edge-path vs off-path badges, control-plane objects, and blast-radius/retry-amplification overlays.
+- [x] Wire routes in `web/src/app/App.tsx` and write `web/tests/overview-and-map.test.tsx` covering loading/empty/error states, 4-tier burn display, and `platform_engineer` SLO edit.
 
 ## Done when
 - `pnpm --dir web exec tsc --noEmit`, `pnpm --dir web lint`, `pnpm --dir web test`, and `pnpm --dir web build` exit `0`

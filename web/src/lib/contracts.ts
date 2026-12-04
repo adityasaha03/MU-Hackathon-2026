@@ -142,6 +142,17 @@ export interface SloDto {
   current_evaluation: SloEvaluationDto | null;
 }
 
+export interface UpdateSloRequestDto {
+  objective: string;
+  window_days: number;
+  exclusions: Array<{
+    id: string;
+    enabled: boolean;
+  }>;
+  latency_target_ms: number;
+  strategy: BudgetingStrategy;
+}
+
 export interface QueryRecordDto {
   backend: string;
   query_text: string;

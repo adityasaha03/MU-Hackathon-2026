@@ -24,6 +24,7 @@ import type {
   SubmitAttributionResponseDto,
   SubmitVerificationRequestDto,
   SubmitVerificationResponseDto,
+  UpdateSloRequestDto,
 } from "./contracts";
 import {
   MOCK_HISTORY,
@@ -123,6 +124,33 @@ export const apiClient = {
   async getSlo(): Promise<SloDto[]> {
     if (USE_MOCKS) return MOCK_SLOS;
     return requestJson<SloDto[]>("/slo");
+  },
+
+  async updateSlo(service: string, payload: UpdateSloRequestDto): Promise<SloDto> {
+    if (USE_MOCKS) {
+      const idx = MOCK_SLOS.findIndex((s) => s.service === service);
+      const existing = idx >= 0 ? MOCK_SLOS[idx] : MOCK_SLOS[0];
+      const updatedExclusions = existing.exclusions.map((ex) => {
+        const match = payload.exclusions.find((p) => p.id === ex.id);
+        return match ? { ...ex, enabled: match.enabled } : ex;
+      });
+      const updated: SloDto = {
+        ...existing,
+        objective: payload.objective,
+        window_days: payload.window_days,
+        latency_target_ms: payload.latency_target_ms,
+        strategy: payload.strategy,
+        exclusions: updatedExclusions,
+      };
+      if (idx >= 0) {
+        MOCK_SLOS[idx] = updated;
+      }
+      return updated;
+    }
+    return requestJson<SloDto>(`/slo/${encodeURIComponent(service)}`, {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    });
   },
 
   async getObservations(params?: ObservationsQueryParams): Promise<ObservationsDto> {
