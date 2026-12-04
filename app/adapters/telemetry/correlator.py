@@ -82,7 +82,9 @@ class TelemetryCorrelator:
                 EvidenceGap(
                     gap_type="MISSING_JOIN_LINK",
                     backend="tempo",
-                    description=f"Metric exemplar references trace_id={tid} not found in trace spans",
+                    description=(
+                        f"Metric exemplar references trace_id={tid} not found in trace spans"
+                    ),
                     degraded=False,
                     recoverable=False,
                 )

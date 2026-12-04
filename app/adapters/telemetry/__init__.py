@@ -161,9 +161,7 @@ class CircuitBreaker:
         """Return True if breaker is currently open and cooldown has not elapsed."""
         if self._opened_at is None:
             return False
-        if (time.monotonic() - self._opened_at) >= self.reset_timeout_seconds:
-            return False
-        return True
+        return (time.monotonic() - self._opened_at) < self.reset_timeout_seconds
 
     def allow_request(self) -> bool:
         """Return True when a call is permitted (closed or half-open)."""

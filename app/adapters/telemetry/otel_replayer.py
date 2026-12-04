@@ -153,7 +153,7 @@ class OTelReplayer:
                         backend="tempo",
                         description=(
                             f"Trace {trace_id} has child span {spans[0].span_id} "
-                            f"missing parent {spans[0].parent_span_id} (possible split tail sampler)"
+                            f"missing parent {spans[0].parent_span_id} (split tail sampler)"
                         ),
                         degraded=True,
                         recoverable=False,
@@ -248,7 +248,9 @@ class OTelReplayer:
             if key in self._seen_keys:
                 skipped += 1
                 continue
-            items.append(("logs", key, {"resourceLogs": [{"service": log.service, "body": log.message}]}))
+            items.append(
+                ("logs", key, {"resourceLogs": [{"service": log.service, "body": log.message}]})
+            )
 
         for span in traces_list:
             rec_id = f"{span.trace_id}:{span.span_id}"
@@ -256,7 +258,13 @@ class OTelReplayer:
             if key in self._seen_keys:
                 skipped += 1
                 continue
-            items.append(("traces", key, {"resourceSpans": [{"traceId": span.trace_id, "spanId": span.span_id}]}))
+            items.append(
+                (
+                    "traces",
+                    key,
+                    {"resourceSpans": [{"traceId": span.trace_id, "spanId": span.span_id}]},
+                )
+            )
 
         collector_failed = False
         for sig, key, payload in items:
@@ -274,7 +282,9 @@ class OTelReplayer:
                 collector_failed = True
                 if self._outage_started_at is None:
                     self._outage_started_at = current_time
-                self._spool.append(_SpooledPayload(signal_type=sig, dedup_key=key, payload=payload, attempts=1))
+                self._spool.append(
+                    _SpooledPayload(signal_type=sig, dedup_key=key, payload=payload, attempts=1)
+                )
                 spooled += 1
                 outage_seconds = (current_time - self._outage_started_at).total_seconds()
                 gaps.append(
