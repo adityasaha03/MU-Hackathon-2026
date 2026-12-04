@@ -170,6 +170,70 @@ services:
     networks:
       - ops-net
 
+  besu-1:
+    image: hyperledger/besu:24.12.2
+    profiles: ["besu"]
+    command:
+      - --genesis-file=/config/genesis.json
+      - --data-path=/opt/besu/data
+      - --rpc-http-enabled
+      - --rpc-http-host=0.0.0.0
+      - --rpc-http-port=8545
+      - --rpc-http-api=ETH,NET,QBFT,WEB3
+      - --host-allowlist=*
+      - --min-gas-price=0
+    volumes:
+      - ../besu/genesis.json:/config/genesis.json:ro
+    ports:
+      - "${BESU_RPC_PORT:-8545}:8545"
+    networks:
+      - ops-net
+
+  besu-2:
+    image: hyperledger/besu:24.12.2
+    profiles: ["besu"]
+    command:
+      - --genesis-file=/config/genesis.json
+      - --data-path=/opt/besu/data
+      - --p2p-port=30304
+      - --min-gas-price=0
+    volumes:
+      - ../besu/genesis.json:/config/genesis.json:ro
+    depends_on:
+      - besu-1
+    networks:
+      - ops-net
+
+  besu-3:
+    image: hyperledger/besu:24.12.2
+    profiles: ["besu"]
+    command:
+      - --genesis-file=/config/genesis.json
+      - --data-path=/opt/besu/data
+      - --p2p-port=30305
+      - --min-gas-price=0
+    volumes:
+      - ../besu/genesis.json:/config/genesis.json:ro
+    depends_on:
+      - besu-1
+    networks:
+      - ops-net
+
+  besu-4:
+    image: hyperledger/besu:24.12.2
+    profiles: ["besu"]
+    command:
+      - --genesis-file=/config/genesis.json
+      - --data-path=/opt/besu/data
+      - --p2p-port=30306
+      - --min-gas-price=0
+    volumes:
+      - ../besu/genesis.json:/config/genesis.json:ro
+    depends_on:
+      - besu-1
+    networks:
+      - ops-net
+
 volumes:
   pgdata:
   promdata:
