@@ -44,9 +44,9 @@ Freeze all pure domain data structures, 10 mandatory hexagonal `Protocol` interf
 
 ## Tasks
 - [x] Implement `app/core/domain/enums.py` with every enum from PS §§3, 6, 9, 19, 20 and 6 roles (`Q-007`).
-- [ ] Implement `app/core/domain/models.py` with pure frozen/structured dataclasses for `ServiceNode`, `RequestObservation`, `MetricSeries`, `LogLine`, `TraceSpan`, `QueryRecord`, `ConfigRevision`, `SLOConfig`, `SLOResult`, `Incident`, `Attribution`, `BlastRadius`, `RemediationPlan`, `RemediationAction`, `ApprovalRecord`, `VerificationRecord`, `TrajectoryStep`, `EvidenceGap`, `OperatorCorrection`. Include UTC normalization helper (`to_utc`, `to_bst_iso`) using stdlib `zoneinfo`/`timezone`.
-- [ ] Implement `app/core/domain/errors.py` with typed domain exceptions carrying `(code, message, detail, http_status)`.
-- [ ] Implement `app/core/events/types.py` with `DomainEvent` covering all minimum PS §9 event types and stage metadata.
+- [x] Implement `app/core/domain/models.py` with pure frozen/structured dataclasses for `ServiceNode`, `RequestObservation`, `MetricSeries`, `LogLine`, `TraceSpan`, `QueryRecord`, `ConfigRevision`, `SLOConfig`, `SLOResult`, `Incident`, `Attribution`, `BlastRadius`, `RemediationPlan`, `RemediationAction`, `ApprovalRecord`, `VerificationRecord`, `TrajectoryStep`, `EvidenceGap`, `OperatorCorrection`. Include UTC normalization helper (`to_utc`, `to_bst_iso`) using stdlib `zoneinfo`/`timezone`.
+- [x] Implement `app/core/domain/errors.py` with typed domain exceptions carrying `(code, message, detail, http_status)`.
+- [x] Implement `app/core/events/types.py` with `DomainEvent` covering all minimum PS §9 event types and stage metadata.
 - [ ] Implement all 10 mandatory `Protocol` ports in `app/core/ports/` with explicit typed inputs, outputs, and `EvidenceBatch` / `EvidenceGap` return wrappers.
 - [ ] Author `web/src/lib/contracts.ts` mirroring every API DTO, enum, and error shape in `docs/API_REFERENCE.md` (zero `any`).
 - [ ] Write `tests/unit/test_domain_models.py` testing UTC/BST conversions, distinct identity equality (`fx-rates-service` vs `fx-rates-cache`), nonfinite float rejection, and error serialization.
