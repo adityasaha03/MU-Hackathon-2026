@@ -475,3 +475,32 @@ export interface PostIncidentReviewDto {
   generated_at: string;
   markdown: string;
 }
+
+export interface ReplayRequestDto {
+  scenario_id: string;
+  mode: "fixture" | "otel_live";
+  reasoning_adapter?: "rules" | "gemini" | "fault";
+}
+
+export interface ReplayResponseDto {
+  run_id: string;
+  scenario_id: string;
+  mode: "fixture" | "otel_live";
+  reasoning_adapter: string;
+  incident_id: string;
+  event_id: string;
+}
+
+export interface EventsStreamResponseDto {
+  events: Array<{
+    audit_seq: number;
+    id: string;
+    entity_id: string;
+    event_type: string;
+    stage: string;
+    actor: string;
+    timestamp: string;
+    note: string;
+  }>;
+  last_seq: number;
+}

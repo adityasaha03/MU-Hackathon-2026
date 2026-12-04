@@ -26,10 +26,10 @@ Implement the Scenario Lab (`A–R` replay), Notifications outbox/test panel, an
 - `ExtensionsPage.tsx` renders P1 `E01–E05` panels gracefully (showing "Extension disabled / pending" if `404`/`501` when P1 flags are off, and `security_reviewer`-only `GET /security/events` tab).
 
 ## Tasks
-- [ ] Implement `ScenarioLabPage.tsx` supporting Scenarios `A–R`, mode (`fixture` | `otel_live`), reasoning adapter (`rules` | `gemini` | `fault`), and run comparison.
-- [ ] Implement `NotificationsPage.tsx` (`GET /notifications`, `POST /notifications/test`) and `ExtensionsPage.tsx` (`E01` twin runs, `E02` checkpoints, `E03` RL, `E04` federation, `E05` anchor/receipt/model verify + `security_reviewer` DLP events).
-- [ ] Update `web/src/lib/api-client.ts` so `VITE_USE_MOCKS` defaults to `false` (keep mock mode opt-in for isolated unit tests) and wire incremental `GET /events?after={seq}` polling.
-- [ ] Write `web/tests/scenario-lab-and-live.test.tsx` and verify live integration with running FastAPI backend.
+- [x] Implement `ScenarioLabPage.tsx` supporting Scenarios `A–R`, mode (`fixture` | `otel_live`), reasoning adapter (`rules` | `gemini` | `fault`), and run comparison.
+- [x] Implement `NotificationsPage.tsx` (`GET /notifications`, `POST /notifications/test`) and `ExtensionsPage.tsx` (`E01` twin runs, `E02` checkpoints, `E03` RL, `E04` federation, `E05` anchor/receipt/model verify + `security_reviewer` DLP events).
+- [x] Update `web/src/lib/api-client.ts` so `VITE_USE_MOCKS` defaults to `false` (keep mock mode opt-in for isolated unit tests) and wire incremental `GET /events?after={seq}` polling.
+- [x] Write `web/tests/scenario-lab-and-live.test.tsx` and verify live integration with running FastAPI backend.
 
 ## Done when
 - `pnpm --dir web exec tsc --noEmit`, `pnpm --dir web lint`, `pnpm --dir web test`, and `pnpm --dir web build` exit `0`

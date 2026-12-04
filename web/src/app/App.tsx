@@ -1,13 +1,15 @@
 import { Route, Routes } from "react-router-dom";
 import { AppShell } from "./AppShell";
 import { AgentControlPage } from "@/features/agent-control/AgentControlPage";
+import { ExtensionsPage } from "@/features/extensions/ExtensionsPage";
 import { IncidentDetailPage } from "@/features/incidents/IncidentDetailPage";
 import { IncidentsListPage } from "@/features/incidents/IncidentsListPage";
 import { LearningAuditPage } from "@/features/learning-audit/LearningAuditPage";
+import { NotificationsPage } from "@/features/notifications/NotificationsPage";
 import { OverviewPage } from "@/features/overview/OverviewPage";
-import { PlaceholderPage } from "@/features/overview/PlaceholderPage";
 import { PlansApprovalsPage } from "@/features/plans/PlansApprovalsPage";
 import { PlatformHealthPage } from "@/features/platform-health/PlatformHealthPage";
+import { ScenarioLabPage } from "@/features/scenario-lab/ScenarioLabPage";
 import { ServiceMapPage } from "@/features/service-map/ServiceMapPage";
 import { VerificationPage } from "@/features/verification/VerificationPage";
 
@@ -25,36 +27,12 @@ export function App() {
         <Route path="/agent" element={<AgentControlPage />} />
         <Route path="/agent-control" element={<AgentControlPage />} />
         <Route path="/verification" element={<VerificationPage />} />
-        <Route
-          path="/scenario-lab"
-          element={
-            <PlaceholderPage
-              title="Scenario Lab"
-              description="Replay Scenarios A-R and advanced variants."
-            />
-          }
-        />
+        <Route path="/scenario-lab" element={<ScenarioLabPage />} />
         <Route path="/health" element={<PlatformHealthPage />} />
         <Route path="/platform-health" element={<PlatformHealthPage />} />
         <Route path="/learning-audit" element={<LearningAuditPage />} />
-        <Route
-          path="/notifications"
-          element={
-            <PlaceholderPage
-              title="Notifications"
-              description="In-app transactional outbox notifications and P2 Telegram test trigger."
-            />
-          }
-        />
-        <Route
-          path="/extensions"
-          element={
-            <PlaceholderPage
-              title="Extensions (E01-E05)"
-              description="Digital Twin, Checkpoints, RL, Federated Learning, and Besu QBFT."
-            />
-          }
-        />
+        <Route path="/notifications" element={<NotificationsPage />} />
+        <Route path="/extensions" element={<ExtensionsPage />} />
       </Routes>
     </AppShell>
   );

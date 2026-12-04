@@ -9,16 +9,20 @@ import type {
   CloseIncidentResponseDto,
   CreatePlanRequestDto,
   CreatePlanResponseDto,
+  EventsStreamResponseDto,
   ExecuteActionRequestDto,
   ExecuteActionResponseDto,
   HistoryEventDto,
   IncidentDetailDto,
   IncidentsQueryParams,
   IncidentSummaryDto,
+  NotificationDto,
   ObservationsDto,
   ObservationsQueryParams,
   PatchIncidentRequestDto,
   PostIncidentReviewDto,
+  ReplayRequestDto,
+  ReplayResponseDto,
   RevisionsQueryParams,
   Role,
   ServiceDto,
@@ -53,7 +57,14 @@ export class ApiError extends Error {
 }
 
 const metaEnv = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
-const USE_MOCKS = (metaEnv.VITE_USE_MOCKS ?? "true") === "true";
+let mockOverride: boolean | null = null;
+export function setUseMocks(enabled: boolean): void {
+  mockOverride = enabled;
+}
+function isMockMode(): boolean {
+  if (mockOverride !== null) return mockOverride;
+  return (metaEnv.VITE_USE_MOCKS ?? "false") === "true";
+}
 const BASE_URL = (metaEnv.VITE_API_BASE_URL ?? "http://localhost:8000").replace(/\/$/, "");
 
 let activeToken: string | null = null;
@@ -108,7 +119,7 @@ function buildQueryString(params?: object): string {
 
 export const apiClient = {
   async switchRole(role: Role): Promise<AuthSwitchRoleResponseDto> {
-    if (USE_MOCKS) {
+    if (isMockMode()) {
       const res = mockSwitchRole(role);
       setAuthToken(res.token);
       return res;
@@ -122,17 +133,17 @@ export const apiClient = {
   },
 
   async getServices(): Promise<ServiceDto[]> {
-    if (USE_MOCKS) return MOCK_SERVICES;
+    if (isMockMode()) return MOCK_SERVICES;
     return requestJson<ServiceDto[]>("/services");
   },
 
   async getSlo(): Promise<SloDto[]> {
-    if (USE_MOCKS) return MOCK_SLOS;
+    if (isMockMode()) return MOCK_SLOS;
     return requestJson<SloDto[]>("/slo");
   },
 
   async updateSlo(service: string, payload: UpdateSloRequestDto): Promise<SloDto> {
-    if (USE_MOCKS) {
+    if (isMockMode()) {
       const idx = MOCK_SLOS.findIndex((s) => s.service === service);
       const existing = idx >= 0 ? MOCK_SLOS[idx] : MOCK_SLOS[0];
       const updatedExclusions = existing.exclusions.map((ex) => {
@@ -159,17 +170,17 @@ export const apiClient = {
   },
 
   async getObservations(params?: ObservationsQueryParams): Promise<ObservationsDto> {
-    if (USE_MOCKS) return MOCK_OBSERVATIONS;
+    if (isMockMode()) return MOCK_OBSERVATIONS;
     return requestJson<ObservationsDto>(`/observations${buildQueryString(params)}`);
   },
 
   async getIncidents(params?: IncidentsQueryParams): Promise<IncidentSummaryDto[]> {
-    if (USE_MOCKS) return MOCK_INCIDENTS;
+    if (isMockMode()) return MOCK_INCIDENTS;
     return requestJson<IncidentSummaryDto[]>(`/incidents${buildQueryString(params)}`);
   },
 
   async getIncident(id: string): Promise<IncidentDetailDto> {
-    if (USE_MOCKS) {
+    if (isMockMode()) {
       const detail = mockIncidentDetail(id);
       if (!detail) {
         throw new ApiError(404, {
@@ -187,7 +198,7 @@ export const apiClient = {
     incidentId: string,
     payload: SubmitAttributionRequestDto,
   ): Promise<SubmitAttributionResponseDto> {
-    if (USE_MOCKS) {
+    if (isMockMode()) {
       return {
         incident_id: incidentId,
         status: payload.action === "decline" ? "NEEDS_REVIEW" : "ATTRIBUTED",
@@ -206,7 +217,7 @@ export const apiClient = {
     incidentId: string,
     payload: PatchIncidentRequestDto,
   ): Promise<IncidentSummaryDto> {
-    if (USE_MOCKS) {
+    if (isMockMode()) {
       const found = MOCK_INCIDENTS.find((i) => i.id === incidentId) ?? MOCK_INCIDENTS[0];
       return {
         ...found,
@@ -225,7 +236,7 @@ export const apiClient = {
     incidentId: string,
     payload: CreatePlanRequestDto,
   ): Promise<CreatePlanResponseDto> {
-    if (USE_MOCKS) {
+    if (isMockMode()) {
       return {
         plan_id: "PLAN-MOCK-001",
         incident_id: incidentId,
@@ -245,7 +256,7 @@ export const apiClient = {
     incidentId: string,
     payload: SubmitApprovalRequestDto,
   ): Promise<SubmitApprovalResponseDto> {
-    if (USE_MOCKS) {
+    if (isMockMode()) {
       return {
         plan_id: payload.plan_id,
         approval_state: payload.decision,
@@ -263,7 +274,7 @@ export const apiClient = {
     incidentId: string,
     payload: SubmitVerificationRequestDto,
   ): Promise<SubmitVerificationResponseDto> {
-    if (USE_MOCKS) {
+    if (isMockMode()) {
       return {
         incident_id: incidentId,
         status: payload.cause_removed && payload.symptom_resolved ? "VERIFYING" : "PLANNING",
@@ -283,7 +294,7 @@ export const apiClient = {
     incidentId: string,
     payload: CloseIncidentRequestDto,
   ): Promise<CloseIncidentResponseDto> {
-    if (USE_MOCKS) {
+    if (isMockMode()) {
       return {
         incident_id: incidentId,
         status: "RESOLVED",
@@ -299,7 +310,7 @@ export const apiClient = {
   async getRevisions(
     params?: RevisionsQueryParams,
   ): Promise<{ revisions: Array<Record<string, unknown>>; sources_searched: string[] }> {
-    if (USE_MOCKS) {
+    if (isMockMode()) {
       return {
         revisions: [],
         sources_searched: ["git", "gitops", "k8s_audit", "feature_flag"],
@@ -311,7 +322,7 @@ export const apiClient = {
   },
 
   async getHistory(entityId: string): Promise<HistoryEventDto[]> {
-    if (USE_MOCKS) return MOCK_HISTORY;
+    if (isMockMode()) return MOCK_HISTORY;
     return requestJson<HistoryEventDto[]>(`/history/${encodeURIComponent(entityId)}`);
   },
 
@@ -319,7 +330,7 @@ export const apiClient = {
     incidentId: string,
     payload: ExecuteActionRequestDto,
   ): Promise<ExecuteActionResponseDto> {
-    if (USE_MOCKS) {
+    if (isMockMode()) {
       return {
         action_id: payload.action_id,
         idempotency_key: payload.idempotency_key,
@@ -338,7 +349,7 @@ export const apiClient = {
   },
 
   async agentControl(payload: AgentControlRequestDto): Promise<AgentControlResponseDto> {
-    if (USE_MOCKS) {
+    if (isMockMode()) {
       const isKill = payload.command === "kill_switch";
       return {
         incident_id: payload.incident_id ?? null,
@@ -355,7 +366,7 @@ export const apiClient = {
   },
 
   async getAlerts(): Promise<AlertsResponseDto> {
-    if (USE_MOCKS) {
+    if (isMockMode()) {
       return {
         platform_slo_healthy: true,
         dead_mans_switch_ok: true,
@@ -392,7 +403,7 @@ export const apiClient = {
   },
 
   async getLearningCalibration(): Promise<CalibrationResponseDto> {
-    if (USE_MOCKS) {
+    if (isMockMode()) {
       return {
         metrics: [
           { name: "attribution_precision", numerator: 8, denominator: 9, value: "0.8889" },
@@ -416,7 +427,7 @@ export const apiClient = {
   },
 
   async generatePostIncidentReview(incidentId: string): Promise<PostIncidentReviewDto> {
-    if (USE_MOCKS) {
+    if (isMockMode()) {
       return {
         incident_id: incidentId,
         summary: `Post-Incident Review for ${incidentId}`,
@@ -429,5 +440,84 @@ export const apiClient = {
       `/incidents/${encodeURIComponent(incidentId)}/post-incident-review`,
       { method: "POST" },
     );
+  },
+
+  async replayScenario(payload: ReplayRequestDto): Promise<ReplayResponseDto> {
+    if (isMockMode()) {
+      const suffix = Math.random().toString(16).slice(2, 8).toUpperCase();
+      return {
+        run_id: `RUN-${payload.scenario_id}-${suffix}`,
+        scenario_id: payload.scenario_id,
+        mode: payload.mode,
+        reasoning_adapter: payload.reasoning_adapter ?? "rules",
+        incident_id: `INC-${suffix}`,
+        event_id: `EVT-${suffix}`,
+      };
+    }
+    return requestJson<ReplayResponseDto>("/replay", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  async getEventsAfter(afterSeq = 0): Promise<EventsStreamResponseDto> {
+    if (isMockMode()) {
+      return { events: [], last_seq: afterSeq };
+    }
+    return requestJson<EventsStreamResponseDto>(`/events?after=${afterSeq}`);
+  },
+
+  async getNotifications(): Promise<NotificationDto[]> {
+    if (isMockMode()) {
+      return [
+        {
+          notification_id: "NTF-001",
+          event_id: "EVT-001",
+          kind: "incident_detected",
+          recipient: "sre-oncall",
+          state: "SENT",
+          channel: "in_app",
+          created_at: "2026-12-02T20:01:00Z",
+        },
+      ];
+    }
+    return requestJson<NotificationDto[]>("/notifications");
+  },
+
+  async sendTestNotification(): Promise<{ status: string; detail: string }> {
+    if (isMockMode()) {
+      return { status: "SENT", detail: "Synthetic test notification queued in outbox." };
+    }
+    return requestJson<{ status: string; detail: string }>("/notifications/test", {
+      method: "POST",
+    });
+  },
+
+  async getExtensionPanel(path: string): Promise<Record<string, unknown>> {
+    if (isMockMode()) {
+      throw new ApiError(404, {
+        error: "NOT_FOUND",
+        message: "Extension disabled / pending",
+        detail: "P1 extension flag is disabled in P0 mode.",
+      });
+    }
+    return requestJson<Record<string, unknown>>(path);
+  },
+
+  async getSecurityEvents(): Promise<Array<Record<string, unknown>>> {
+    if (isMockMode()) {
+      return [
+        {
+          id: "SEC-001",
+          rule_id: "E05A_DLP_ALLOW",
+          actor: "sre-demo",
+          stage: "attribute",
+          destination_category: "hosted_llm",
+          outcome: "ALLOWED",
+          masked_detail: "Pseudonymized merchant_id before Gemini egress",
+        },
+      ];
+    }
+    return requestJson<Array<Record<string, unknown>>>("/security/events");
   },
 };
