@@ -157,9 +157,9 @@ To guarantee zero code merge conflicts between `feat/*` branches:
 <!-- AGENT-1-START -->
 ### Agent 1 — Workflow 1 (`B02 -> B06 -> B09 -> B10 -> B12 -> B14 -> T03 -> R01`)
 - **Handle:** `@agent-1`
-- **Current Chunk:** `T03` *(next up)*
-- **Status:** `READY`
-- **Active Branch:** `dev`
+- **Current Chunk:** `T03`
+- **Status:** `IN_PROGRESS`
+- **Active Branch:** `feat/T03-chaos-and-ha-failover`
 - **Completed Chunks:** `B02`, `B06`, `B09`, `B10`, `B12`, `B14`
 - **Waiting On:** `none`
 - **Messages / Handoffs (append-only, UTC+06:00):**
@@ -176,6 +176,7 @@ To guarantee zero code merge conflicts between `feat/*` branches:
   - `[2026-12-04 20:39]` `B12` squash-merged to `dev` (commit `004c81e`). R13 self-observability, platform SLO, dead-man's switch, 3 alerts, `/metrics`, `/alerts` green. Proceeding to `B14` next (will unblock Gate 3 / `F06`).
   - `[2026-12-04 20:41]` Claimed `B14` on `dev`, branching `feat/B14-composition-root-replay-control`.
   - `[2026-12-04 20:45]` `B14` squash-merged to `dev` (commit `2a9f249`). 10-port config-only composition root, `POST /replay`, `POST /agent/control`, and all routers mounted -> **Gate 3 UNBLOCKED: Agent 2 can now start `F06`**. Proceeding to `T03` next.
+  - `[2026-12-04 20:51]` Claimed `T03` on `dev`, branching `feat/T03-chaos-and-ha-failover`.
 <!-- AGENT-1-END -->
 
 ---
