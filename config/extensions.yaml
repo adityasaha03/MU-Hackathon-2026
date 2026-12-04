@@ -5,6 +5,7 @@
 extensions:
   twin:
     enabled: false # E01 SimPy Digital Twin
+    ai_parameter_synthesis: false # Q-011 bounded AI numeric synthesis (off by default)
   checkpoints:
     enabled: false # E02 Checkpoint-Based Rollback & Progressive Remediation
   learning:
