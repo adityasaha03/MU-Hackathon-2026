@@ -27,11 +27,11 @@ Implement the `ChangeEvent` port across all 4 sources (`git`, `gitops`, `k8s_aud
 - `POST /incidents/{id}/attribution` matches PS §12 worked body (`object_kind`, `object_name`, `field`, `previous_value`, `current_value`, `change_event`, `actor`, `ruled_out`) plus `{ action: "decline", ... }` -> `NEEDS_REVIEW`.
 
 ## Tasks
-- [ ] Implement `app/adapters/changes/multi_source.py` searching all 4 sources (`git`, `gitops`, `k8s_audit`, `feature_flag`), separating `author`, `merger`, `bot`, `service_account`, `effective_sync_time`, and `change_record_id`.
-- [ ] Implement `infra/git-sandbox/` local bare Git repo + PR/CI/sync-controller sandbox service and wire into `compose.yml`.
-- [ ] Implement `app/adapters/remediation/git_saga.py` with field-level revert conflict resolution preserving concurrent human edits, reapproval check on diff/version change, Flux 10-min silent regression / Argo sync-window prediction, and reverse-order Saga compensations.
-- [ ] Implement `app/api/routes/attribution_revisions.py` (`GET /revisions`, `POST /incidents/{id}/attribution`) with §12 validation and `AuditStore` event recording (`cause_attributed` / `cause_declined`).
-- [ ] Write `tests/contract/test_change_and_remediation_ports.py` and `tests/integration/test_git_saga.py` verifying 4-source `sources_searched`, field-level merge preserving human edits, and Saga compensation on CI/sync failure.
+- [x] Implement `app/adapters/changes/multi_source.py` searching all 4 sources (`git`, `gitops`, `k8s_audit`, `feature_flag`), separating `author`, `merger`, `bot`, `service_account`, `effective_sync_time`, and `change_record_id`.
+- [x] Implement `infra/git-sandbox/` local bare Git repo + PR/CI/sync-controller sandbox service and wire into `compose.yml`.
+- [x] Implement `app/adapters/remediation/git_saga.py` with field-level revert conflict resolution preserving concurrent human edits, reapproval check on diff/version change, Flux 10-min silent regression / Argo sync-window prediction, and reverse-order Saga compensations.
+- [x] Implement `app/api/routes/attribution_revisions.py` (`GET /revisions`, `POST /incidents/{id}/attribution`) with §12 validation and `AuditStore` event recording (`cause_attributed` / `cause_declined`).
+- [x] Write `tests/contract/test_change_and_remediation_ports.py` and `tests/integration/test_git_saga.py` verifying 4-source `sources_searched`, field-level merge preserving human edits, and Saga compensation on CI/sync failure.
 
 ## Done when
 - `uv run pytest tests/architecture tests/contract/test_change_and_remediation_ports.py tests/integration/test_git_saga.py` passes `100%`
