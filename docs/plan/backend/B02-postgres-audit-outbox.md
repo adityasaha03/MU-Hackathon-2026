@@ -29,13 +29,13 @@ Implement the PostgreSQL persistence layer matching the approved `docs/DB_SCHEMA
 - Enforces optimistic locking (`version` check -> `ConflictError` / `409`), run-scoped `request_observations` (`(run_id, request_id)`), and `audit_sequence_state` single-row `FOR UPDATE` counter.
 
 ## Tasks
-- [ ] Configure `alembic.ini` and `migrations/versions/0001_initial_schema.py` creating all P0 + P1 tables, indexes, and composite FKs from `docs/DB_SCHEMA.md`.
-- [ ] Implement `app/adapters/storage/postgres.py` (connection pool, `ping()` for `/health/ready`, transaction helper).
-- [ ] Implement `app/adapters/storage/audit_store.py` (`append_event` with `audit_sequence_state` lock, `get_history(entity_id)`, `get_events_after(seq)`).
-- [ ] Implement `app/adapters/storage/repositories.py` with optimistic locking (`version`), `slo_config_history`, `incidents.source_incident_id`, `actions.idempotency_key` + `args_digest`, and `operator_corrections`.
-- [ ] Implement `app/adapters/storage/outbox.py` with `lease_token` fencing (`UPDATE ... WHERE id=$1 AND lease_token=$2`) and dead-letter/retry handling.
-- [ ] Implement `app/adapters/storage/crypto.py` (AES-256-GCM authenticated encryption/decryption for `restricted_payloads`) and `app/adapters/storage/seed.py` (idempotent CLI/startup seeder).
-- [ ] Write `tests/integration/test_postgres_audit_outbox.py` testing migrations, gap-free `audit_seq`, optimistic lock conflict, idempotent action replay, outbox lease fencing, and AES-256-GCM round-trip.
+- [x] Configure `alembic.ini` and `migrations/versions/0001_initial_schema.py` creating all P0 + P1 tables, indexes, and composite FKs from `docs/DB_SCHEMA.md`.
+- [x] Implement `app/adapters/storage/postgres.py` (connection pool, `ping()` for `/health/ready`, transaction helper).
+- [x] Implement `app/adapters/storage/audit_store.py` (`append_event` with `audit_sequence_state` lock, `get_history(entity_id)`, `get_events_after(seq)`).
+- [x] Implement `app/adapters/storage/repositories.py` with optimistic locking (`version`), `slo_config_history`, `incidents.source_incident_id`, `actions.idempotency_key` + `args_digest`, and `operator_corrections`.
+- [x] Implement `app/adapters/storage/outbox.py` with `lease_token` fencing (`UPDATE ... WHERE id=$1 AND lease_token=$2`) and dead-letter/retry handling.
+- [x] Implement `app/adapters/storage/crypto.py` (AES-256-GCM authenticated encryption/decryption for `restricted_payloads`) and `app/adapters/storage/seed.py` (idempotent CLI/startup seeder).
+- [x] Write `tests/integration/test_postgres_audit_outbox.py` testing migrations, gap-free `audit_seq`, optimistic lock conflict, idempotent action replay, outbox lease fencing, and AES-256-GCM round-trip.
 
 ## Done when
 - `uv run pytest tests/architecture tests/integration/test_postgres_audit_outbox.py` passes `100%`
