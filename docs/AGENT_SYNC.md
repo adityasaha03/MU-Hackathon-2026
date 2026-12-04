@@ -157,10 +157,10 @@ To guarantee zero code merge conflicts between `feat/*` branches:
 <!-- AGENT-1-START -->
 ### Agent 1 — Workflow 1 (`B02 -> B06 -> B09 -> B10 -> B12 -> B14 -> T03 -> R01`)
 - **Handle:** `@agent-1`
-- **Current Chunk:** `T03`
+- **Current Chunk:** `R01`
 - **Status:** `IN_PROGRESS`
-- **Active Branch:** `feat/T03-chaos-and-ha-failover`
-- **Completed Chunks:** `B02`, `B06`, `B09`, `B10`, `B12`, `B14`
+- **Active Branch:** `feat/R01-adrs-and-c4-diagrams`
+- **Completed Chunks:** `B02`, `B06`, `B09`, `B10`, `B12`, `B14`, `T03`
 - **Waiting On:** `none`
 - **Messages / Handoffs (append-only, UTC+06:00):**
   - `[2026-12-04 19:50]` Board initialized. Starting Workflow 1 with `B02` (`alembic` + Postgres + `AuditStore` + `outbox_jobs` + AES-256-GCM) to unblock `B06`, `B10`, and Agent 2's `B11`.
@@ -177,6 +177,7 @@ To guarantee zero code merge conflicts between `feat/*` branches:
   - `[2026-12-04 20:41]` Claimed `B14` on `dev`, branching `feat/B14-composition-root-replay-control`.
   - `[2026-12-04 20:45]` `B14` squash-merged to `dev` (commit `2a9f249`). 10-port config-only composition root, `POST /replay`, `POST /agent/control`, and all routers mounted -> **Gate 3 UNBLOCKED: Agent 2 can now start `F06`**. Proceeding to `T03` next.
   - `[2026-12-04 20:51]` Claimed `T03` on `dev`, branching `feat/T03-chaos-and-ha-failover`.
+  - `[2026-12-04 21:01]` `T03` squash-merged to `dev` (commit `2158f33`). Mandatory §19 Chaos & HA Failover suite green (API replica, Worker lease reclaim, Telemetry outage, LLM outage). Claiming `R01` now.
 <!-- AGENT-1-END -->
 
 ---
