@@ -75,7 +75,14 @@ def assign_severity(
         routes_str = ", ".join(slow_routes)
         return (
             Severity.SEV_2,
-            f"Latency degradation isolated to subset of routes ({routes_str}); availability healthy.",
+            f"Latency degradation isolated to subset of routes ({routes_str}); "
+            "availability healthy.",
+        )
+
+    if not on_edge_path:
+        return (
+            Severity.SEV_3,
+            "Internal/off-path anomaly with zero measured user-visible impact.",
         )
 
     if not attribution_confirmed and (

@@ -32,7 +32,7 @@ Compute exact affected services/routes/journeys/replicas via directed dependency
 - [x] Implement `compute_retry_amplification` computing both `attempts_per_failed_request` (`3` in Case D) and `total / (total - retry)` (`32400 / 30000 = 1.08x` in Case D) from `upstream_rq_retry` / `upstream_rq_total` and request rows without double-charging error budget.
 - [x] Implement `assign_severity`: `SEV-1` when edge burn tier fires; `SEV-2` when degraded subset (1/6 crashed pod in Case E, canary, single internal dependency, or slow latency subset on 2 routes in Case N); `SEV-3` for anomaly with zero user-visible impact; `UNATTRIBUTED` when evidence insufficient. Include human-readable `severity_reason`.
 - [x] Implement Case O alert-storm correlation grouping widespread downstream alerts sharing one proven upstream dependency/cause.
-- [ ] Write unit tests covering Case D, Case E (1/6 `CrashLoopBackOff` -> `SEV-2` naming exact pod, zero budget burn), Case N (2 slow routes only), Case O (15/22 alerts -> 1 incident), `fx-rates` trap, and high-error-count batch job staying `SEV-3`.
+- [x] Write unit tests covering Case D, Case E (1/6 `CrashLoopBackOff` -> `SEV-2` naming exact pod, zero budget burn), Case N (2 slow routes only), Case O (15/22 alerts -> 1 incident), `fx-rates` trap, and high-error-count batch job staying `SEV-3`.
 
 ## Done when
 - `pytest tests/architecture tests/unit/test_blast_radius_severity.py tests/unit/test_topology.py` passes `100%`

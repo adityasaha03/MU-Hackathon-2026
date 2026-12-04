@@ -95,11 +95,13 @@ def compute_retry_amplification(
     upstream_rq_failed: int | None = None,
     unique_failed_requests: int | None = None,
 ) -> RetryAmplification:
-    """Compute attempts/failed-req and load amplification (total / (total - retry)) without double-charging."""
+    """Compute attempts/failed-req and load amplification without double-charging budget."""
     if upstream_rq_total is not None and upstream_rq_retry is not None:
         base_requests = max(1, upstream_rq_total - upstream_rq_retry)
         failed_attempts = upstream_rq_failed or upstream_rq_retry
-        user_failed = unique_failed_requests if unique_failed_requests is not None else failed_attempts
+        user_failed = (
+            unique_failed_requests if unique_failed_requests is not None else failed_attempts
+        )
         attempt_rate = Decimal(failed_attempts) / Decimal(max(1, upstream_rq_total))
         user_rate = Decimal(user_failed) / Decimal(base_requests)
         attempts_per_fail = (
@@ -168,11 +170,18 @@ def correlate_alert_storm(
     # Find candidate root services whose upstream/downstream reach covers the most alerting services
     best_root: str | None = None
     best_covered: set[str] = set()
+    best_score: tuple[int, int, int] = (-1, -1, -1)
 
     for svc_id in sorted(topology):
         reach = set(traverse_impacted_services(svc_id, topology, include_upstream_callers=True))
         covered = alert_services & reach
-        if len(covered) > len(best_covered):
+        score = (
+            len(covered),
+            1 if svc_id in alert_services else 0,
+            len(topology[svc_id].dependencies),
+        )
+        if score > best_score:
+            best_score = score
             best_root = svc_id
             best_covered = covered
 
