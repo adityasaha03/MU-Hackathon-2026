@@ -22,3 +22,28 @@ adapters:
 
   storage:
     postgres_url: "${POSTGRES_URL:-postgresql+psycopg://chabagan:chabagan_dev_only@localhost:5432/cha_bagan_dev}"
+
+profiles:
+  fixture:
+    telemetry:
+      mode: "fixture"
+    reasoning:
+      mode: "rules"
+    remediation:
+      mode: "sim"
+
+  live:
+    telemetry:
+      mode: "live"
+    reasoning:
+      mode: "gemini"
+    remediation:
+      mode: "git"
+
+  fault:
+    telemetry:
+      mode: "fixture"
+    reasoning:
+      mode: "fault"
+    remediation:
+      mode: "sim"

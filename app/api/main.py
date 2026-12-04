@@ -1,10 +1,11 @@
-"""FastAPI application factory, lifespan, CORS, and §12 error handling (B06)."""
+"""FastAPI application factory wired through the B14 composition root."""
 
 from __future__ import annotations
 
 import time
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
+from typing import Any
 
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
@@ -13,22 +14,42 @@ from app.adapters.storage.postgres import PostgresDatabase
 from app.adapters.telemetry.self_observability import SelfObservabilityRegistry
 from app.api.auth import router as auth_router
 from app.api.routes.attribution_revisions import router as attribution_revisions_router
+from app.api.routes.control import router as control_router
 from app.api.routes.health import router as health_router
+from app.api.routes.learning import router as learning_router
 from app.api.routes.lifecycle import router as lifecycle_router
 from app.api.routes.observability import router as observability_router
 from app.api.routes.read import router as read_router
 from app.api.validation import register_exception_handlers
+from app.bootstrap.container import AppContainer, build_container
 
 
-def create_app(db: PostgresDatabase | None = None) -> FastAPI:
-    """Create the CHA-BAGAN OPS AI FastAPI application."""
+def create_app(
+    db: PostgresDatabase | None = None,
+    *,
+    profile: str | None = None,
+    adapter_overrides: dict[str, Any] | None = None,
+    container: AppContainer | None = None,
+) -> FastAPI:
+    """Create the CHA-BAGAN OPS AI FastAPI application wired via composition root."""
 
     @asynccontextmanager
     async def lifespan(application: FastAPI) -> AsyncIterator[None]:
         owns_db = False
-        if getattr(application.state, "db", None) is None:
-            application.state.db = PostgresDatabase(prefer_pooled=True)
-            owns_db = True
+        if getattr(application.state, "container", None) is None:
+            resolved_db = getattr(application.state, "db", None)
+            if resolved_db is None:
+                resolved_db = PostgresDatabase(prefer_pooled=True)
+                owns_db = True
+            built = build_container(
+                db=resolved_db,
+                profile=profile,
+                overrides=adapter_overrides,
+            )
+            application.state.container = built
+            application.state.db = built.db
+            application.state.observability = built.observability
+            application.state.change_adapter = built.change_events
         try:
             yield
         finally:
@@ -41,9 +62,20 @@ def create_app(db: PostgresDatabase | None = None) -> FastAPI:
         description="Autonomous SRE Incident Commander for Kolapata Pay",
         lifespan=lifespan,
     )
-    if db is not None:
-        application.state.db = db
-    application.state.observability = SelfObservabilityRegistry(db=db)
+
+    if container is not None:
+        application.state.container = container
+        application.state.db = container.db
+        application.state.observability = container.observability
+        application.state.change_adapter = container.change_events
+    elif db is not None:
+        built = build_container(db=db, profile=profile, overrides=adapter_overrides)
+        application.state.container = built
+        application.state.db = built.db
+        application.state.observability = built.observability
+        application.state.change_adapter = built.change_events
+    else:
+        application.state.observability = SelfObservabilityRegistry(db=None)
 
     @application.middleware("http")
     async def _observe_http(
@@ -86,6 +118,8 @@ def create_app(db: PostgresDatabase | None = None) -> FastAPI:
     application.include_router(attribution_revisions_router)
     application.include_router(lifecycle_router)
     application.include_router(observability_router)
+    application.include_router(learning_router)
+    application.include_router(control_router)
     return application
 
 

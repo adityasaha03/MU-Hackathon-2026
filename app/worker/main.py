@@ -324,9 +324,12 @@ class DurableWorker:
 
 
 def main() -> None:
-    """CLI entrypoint for `python -m app.worker`."""
+    """CLI entrypoint for `python -m app.worker` wired via composition root."""
+    from app.bootstrap.container import build_container
+
     db = PostgresDatabase(prefer_pooled=False)
-    worker = DurableWorker(db)
+    container = build_container(db=db)
+    worker = DurableWorker(db, remediation=container.remediation)
     stop_event = asyncio.Event()
 
     def _handle_signal(_sig: int, _frame: Any) -> None:

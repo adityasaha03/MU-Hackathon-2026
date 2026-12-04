@@ -25,10 +25,10 @@ Complete the `app/bootstrap/` composition root so all 10 ports swap cleanly betw
 - `POST /agent/control` accepts `{ incident_id?, command: "set_autonomy" | "kill_switch" | "take_over" | "resume", autonomy_level?: "L0".."L3", actor, rationale }`.
 
 ## Tasks
-- [ ] Implement `app/bootstrap/container.py` and `config/adapters.yaml` wiring all 10 ports (`MetricsQuery`, `LogQuery`, `TraceQuery`, `ChangeEvent`, `Remediation`, `Reasoning`, `Notification`, `AuditStore`, `Clock`, `IncidentCommand`) by config only.
-- [ ] Wire `app/api/main.py` and `app/worker/main.py` to use `container.py` and mount all routers (`read`, `health`, `attribution_revisions`, `lifecycle`, `learning`, `observability`, `control`).
-- [ ] Implement `app/api/routes/control.py` (`POST /replay` preserving prior runs, `POST /agent/control` with `kill_switch` dropping all active incidents to `L0` within 1 step).
-- [ ] Write `tests/integration/test_e2e_composition_and_control.py` testing config-only adapter swap, `POST /replay` isolation, and `kill_switch`.
+- [x] Implement `app/bootstrap/container.py` and `config/adapters.yaml` wiring all 10 ports (`MetricsQuery`, `LogQuery`, `TraceQuery`, `ChangeEvent`, `Remediation`, `Reasoning`, `Notification`, `AuditStore`, `Clock`, `IncidentCommand`) by config only.
+- [x] Wire `app/api/main.py` and `app/worker/main.py` to use `container.py` and mount all routers (`read`, `health`, `attribution_revisions`, `lifecycle`, `learning`, `observability`, `control`).
+- [x] Implement `app/api/routes/control.py` (`POST /replay` preserving prior runs, `POST /agent/control` with `kill_switch` dropping all active incidents to `L0` within 1 step).
+- [x] Write `tests/integration/test_e2e_composition_and_control.py` testing config-only adapter swap, `POST /replay` isolation, and `kill_switch`.
 
 ## Done when
 - `uv run pytest tests/architecture tests/integration/test_e2e_composition_and_control.py` passes `100%`
