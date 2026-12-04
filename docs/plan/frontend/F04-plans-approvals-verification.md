@@ -24,9 +24,9 @@ Implement the Plans & Approvals and Verification views showing the ordered recov
 - Renders §12 `409` refusals (`RECENT_HUMAN_CHANGE`, `SELF_HEAL_CONFLICT`, `APPROVAL_REQUIRED`, `VERIFICATION_REQUIRED`) as structured alerts with `guard_name`, `message`, and `detail`.
 
 ## Tasks
-- [ ] Implement `PlansApprovalsPage.tsx` displaying ordered ladder steps, `idempotency_class`, `reversibility`, `blast_radius`, 8-link safety gate badges, Git PR/CI/sync Saga timeline, approve/edit/reject controls, and idempotent execute button (`idempotency_key` + `replayed` badge).
-- [ ] Implement `VerificationPage.tsx` displaying independent `cause_removed` and `symptom_resolved` booleans, hold timer/coverage, Case M metastable retry-storm alert (held load-shedding step), and `POST /incidents/{id}/closure` button (disabled/refused until verified).
-- [ ] Wire routes in `web/src/app/App.tsx` and write `web/tests/plans-and-verification.test.tsx`.
+- [x] Implement `PlansApprovalsPage.tsx` displaying ordered ladder steps, `idempotency_class`, `reversibility`, `blast_radius`, 8-link safety gate badges, Git PR/CI/sync Saga timeline, approve/edit/reject controls, and idempotent execute button (`idempotency_key` + `replayed` badge).
+- [x] Implement `VerificationPage.tsx` displaying independent `cause_removed` and `symptom_resolved` booleans, hold timer/coverage, Case M metastable retry-storm alert (held load-shedding step), and `POST /incidents/{id}/closure` button (disabled/refused until verified).
+- [x] Wire routes in `web/src/app/App.tsx` and write `web/tests/plans-and-verification.test.tsx`.
 
 ## Done when
 - `pnpm --dir web exec tsc --noEmit`, `pnpm --dir web lint`, `pnpm --dir web test`, and `pnpm --dir web build` exit `0`

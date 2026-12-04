@@ -4,7 +4,9 @@ import { IncidentDetailPage } from "@/features/incidents/IncidentDetailPage";
 import { IncidentsListPage } from "@/features/incidents/IncidentsListPage";
 import { OverviewPage } from "@/features/overview/OverviewPage";
 import { PlaceholderPage } from "@/features/overview/PlaceholderPage";
+import { PlansApprovalsPage } from "@/features/plans/PlansApprovalsPage";
 import { ServiceMapPage } from "@/features/service-map/ServiceMapPage";
+import { VerificationPage } from "@/features/verification/VerificationPage";
 
 export function App() {
   return (
@@ -16,15 +18,7 @@ export function App() {
         <Route path="/service-map" element={<ServiceMapPage />} />
         <Route path="/incidents" element={<IncidentsListPage />} />
         <Route path="/incidents/:id" element={<IncidentDetailPage />} />
-        <Route
-          path="/plans"
-          element={
-            <PlaceholderPage
-              title="Plans & Approvals"
-              description="Ordered recovery ladder, safety gates, Git Saga, and idempotent actions."
-            />
-          }
-        />
+        <Route path="/plans" element={<PlansApprovalsPage />} />
         <Route
           path="/agent"
           element={
@@ -34,15 +28,7 @@ export function App() {
             />
           }
         />
-        <Route
-          path="/verification"
-          element={
-            <PlaceholderPage
-              title="Verification & Closure"
-              description="Independent cause_removed vs symptom_resolved verification and closure."
-            />
-          }
-        />
+        <Route path="/verification" element={<VerificationPage />} />
         <Route
           path="/scenario-lab"
           element={
