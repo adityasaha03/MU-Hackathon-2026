@@ -11,7 +11,9 @@ from app.core.domain.enums import Role
 
 _CARD_RE = re.compile(r"\b(?:\d[ -]*?){13,19}\b")
 _BEARER_RE = re.compile(r"\bBearer\s+[A-Za-z0-9\-._~+/]+=*", re.IGNORECASE)
-_API_KEY_RE = re.compile(r"\b(?:AIza[0-9A-Za-z\-_]{20,}|sk-[0-9A-Za-z]{16,}|ghp_[0-9A-Za-z]{20,})\b")
+_API_KEY_RE = re.compile(
+    r"\b(?:AIza[0-9A-Za-z\-_]{20,}|sk-[0-9A-Za-z]{16,}|ghp_[0-9A-Za-z]{20,})\b"
+)
 _SENSITIVE_KEYS: frozenset[str] = frozenset(
     {"password", "secret", "token", "api_key", "private_key", "authorization", "cookie"}
 )
@@ -144,7 +146,9 @@ def sanitize_for_purpose(
                     destination=destination,
                     purpose=purpose,
                     rule_triggered="RAW_PRIVATE_FIELD_BLOCKED",
-                    reason=f"Field '{blocked_key}' is blocked for external destination '{destination}'.",
+                    reason=(
+                        f"Field '{blocked_key}' is blocked for destination '{destination}'."
+                    ),
                 )
 
     rule, bad_path = _scan_recursive(data)

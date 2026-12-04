@@ -34,7 +34,7 @@ Guarantee that untrusted telemetry/commit/PR text cannot hijack the agent (Case 
 - [x] Implement `OutputGuardrail` enforcing strict JSON schema validation, store-verified `evidence_ids`, known entity IDs (never coercing unknowns), and rejecting fabricated calibrated probabilities (`"97% certain"`, `"confidence": 0.99` presented as calibrated probability).
 - [x] Implement `PolicyGuardrail` (ensuring model output cannot alter `AutonomyLevel` or bypass `SafetyChain`) and `BudgetGuardrail` (12 steps, 20 tool calls, 8000 tokens, 120s, 3 actions/hr/incident, loop detection when identical canonical plan/action repeats).
 - [x] Implement `sanitize_for_purpose` in `app/adapters/storage/privacy_sanitizer.py` blocking card-like numbers, bearer tokens, API keys, passwords, raw private logs to hosted LLM or `chat_notification`, while preserving telemetry metrics, service IDs, and evidence IDs.
-- [ ] Write unit tests covering Case Q injection patterns, Case R fault sequences (malformed JSON, unknown `EV-9999`, out-of-policy action, 5x repeated plan loop), and DLP redaction/denial tests.
+- [x] Write unit tests covering Case Q injection patterns, Case R fault sequences (malformed JSON, unknown `EV-9999`, out-of-policy action, 5x repeated plan loop), and DLP redaction/denial tests.
 
 ## Done when
 - `pytest tests/architecture tests/unit/test_guardrails.py tests/unit/test_privacy_sanitizer.py` passes `100%`
