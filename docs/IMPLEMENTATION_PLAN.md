@@ -61,7 +61,7 @@
 | [x] | B14 | Composition root live adapter swap, `POST /replay` + `POST /agent/control` & E2E backend wiring | P0 | B08, B10, B11, B12 | none | 60m | Lane B | @agent-1 | `docs/plan/backend/B14-composition-root-replay-control.md` |
 | [x] | B15 | P1 Extensions `E01` (SimPy Digital Twin + bounded AI parameter-synthesis gating, `Q-011`) & `E02` (Checkpoints + Progressive Remediation) | P1 | B10, B14 | none | 90m | Lane A | @agent-2 | `docs/plan/backend/B15-ext-e01-twin-e02-checkpoints.md` |
 | [x] | B16 | P1 Extensions `E03` (Tabular Q-Learning RL) & `E04` (Flower Federated Learning 3-client FedAvg) | P1 | B11, B15 | none | 90m | Lane B | @agent-2 | `docs/plan/backend/B16-ext-e03-rl-e04-federation.md` |
-| [~] | B17 | P1 Extension `E05` (Besu 4-validator QBFT, `AuditAnchor`, `ApprovalReceipt`, `ModelRegistry` & DLP verify) | P1 | B02, B05, B14 | none | 90m | Lane C | @agent-1 | `docs/plan/backend/B17-ext-e05-blockchain-privacy.md` |
+| [x] | B17 | P1 Extension `E05` (Besu 4-validator QBFT, `AuditAnchor`, `ApprovalReceipt`, `ModelRegistry` & DLP verify) | P1 | B02, B05, B14 | none | 90m | Lane C | @agent-1 | `docs/plan/backend/B17-ext-e05-blockchain-privacy.md` |
 | [ ] | B18 | P2 Optional Telegram notify-only adapter (`TG01–TG12`, built ONLY after `G5` & `E01–E05` verified) | P2 | B14, T02, T03 | none | 75m | Lane C | | `docs/plan/backend/B18-p2-telegram-notifier.md` |
 
 ## 5. Frontend Chunks (`web/`)
@@ -83,7 +83,7 @@
 | [x] | T01 | Spec test suite (pending markers for unbuilt features): mandated §11–§12 API, validation order & `A–H` fixtures | P0 | S00 | S01, S02 | 75m | Lane B | @rohan | `docs/plan/testing/T01-spec-tests-mandated-api-and-scenarios.md` |
 | [x] | T02 | Full `A–R` + §17 errata + advanced variants + §19 port-contract & event-replay verification suite | P0 | B14, F06, T01 | none | 90m | Lane A | @agent-2 | `docs/plan/testing/T02-scenarios-a-to-r-and-variants.md` |
 | [x] | T03 | Mandatory §19 Chaos & HA Failover suite (kill API replica, Worker, OTel Collector, LLM mid-incident) | P0 | B12, B14 | none | 75m | Lane C | @agent-1 | `docs/plan/testing/T03-chaos-and-ha-failover.md` |
-| [ ] | T04 | `X01–X07` P1 extension integration proofs & `TG01–TG12` P2 tests (if B18 built) | P1 | B15, B16, B17, T02 | none | 60m | Lane B | | `docs/plan/testing/T04-extension-integration-suite.md` |
+| [~] | T04 | `X01–X07` P1 extension integration proofs & `TG01–TG12` P2 tests (if B18 built) | P1 | B15, B16, B17, T02 | none | 60m | Lane B | @agent-2 | `docs/plan/testing/T04-extension-integration-suite.md` |
 | [x] | R01 | 5 ADRs (`docs/adr/`) + C4 Context & Container diagrams (`docs/c4/`) | P0 | B14 | none | 60m | Lane A | @agent-1 | `docs/plan/release/R01-adrs-and-c4-diagrams.md` |
 | [x] | R02 | `docs/TECHNICAL_DOCUMENTATION.md` & `docs/SECURITY_SELF_ASSESSMENT.md` (written from verified code & test output) | P0 | T02, T03 | none | 60m | Lane B | @agent-2 | `docs/plan/release/R02-tech-and-security-docs.md` |
 | [x] | R03 | Root `README.md`, `.env.example`, clean workstation reproduction check & freeze readiness (`§15`) | P0 | T02, T03, R01, R02 | none | 60m | Lane D | @agent-2 | `docs/plan/release/R03-readme-and-freeze-check.md` |
