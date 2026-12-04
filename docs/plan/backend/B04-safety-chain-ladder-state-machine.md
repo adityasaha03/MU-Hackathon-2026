@@ -37,7 +37,7 @@ Make illegal §9 incident transitions impossible by construction, build the orde
 - [x] Implement `app/core/policies/recovery_ladder.py` & `app/core/stages/decide.py` enforcing ladder order, `idempotency_class`, and `reversibility` on every action.
 - [x] Implement `app/core/stages/remediate_saga.py` modeling R11 Saga steps (`safety_checkpoint -> revert_pr -> approval_ci -> merge_sync -> verify`) with reverse-order compensation commands (`close_pr`, `compensating_pr`) and Flux 10-minute silent regression / Argo sync-window prediction.
 - [x] Implement `app/core/stages/verify.py` separating `cause_removed` from `symptom_resolved`, checking hold period + coverage, and detecting Case M metastable retry storms.
-- [ ] Write complete unit test suites for all legal/illegal state transitions, all 8 safety guards (Cases F, G, H, L0–L3), Saga compensation order, and Case M verification hold.
+- [x] Write complete unit test suites for all legal/illegal state transitions, all 8 safety guards (Cases F, G, H, L0–L3), Saga compensation order, and Case M verification hold.
 
 ## Done when
 - `pytest tests/architecture tests/unit/test_state_machine.py tests/unit/test_safety_chain.py tests/unit/test_verification_hold.py` passes `100%`
