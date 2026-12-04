@@ -157,10 +157,10 @@ To guarantee zero code merge conflicts between `feat/*` branches:
 <!-- AGENT-1-START -->
 ### Agent 1 — Workflow 1 (`B02 -> B06 -> B09 -> B10 -> B12 -> B14 -> T03 -> R01`)
 - **Handle:** `@agent-1`
-- **Current Chunk:** `B09`
-- **Status:** `IN_PROGRESS`
-- **Active Branch:** `feat/B09-change-sources-and-git-saga-adapters`
-- **Completed Chunks:** `B02`, `B06`
+- **Current Chunk:** `B10` *(next up)*
+- **Status:** `READY`
+- **Active Branch:** `dev`
+- **Completed Chunks:** `B02`, `B06`, `B09`
 - **Waiting On:** `none`
 - **Messages / Handoffs (append-only, UTC+06:00):**
   - `[2026-12-04 19:50]` Board initialized. Starting Workflow 1 with `B02` (`alembic` + Postgres + `AuditStore` + `outbox_jobs` + AES-256-GCM) to unblock `B06`, `B10`, and Agent 2's `B11`.
@@ -169,6 +169,7 @@ To guarantee zero code merge conflicts between `feat/*` branches:
   - `[2026-12-04 20:11]` Claimed `B06` on `dev`, branching `feat/B06-fastapi-api-rbac-haproxy`.
   - `[2026-12-04 20:17]` `B06` squash-merged to `dev` (commit `8de05ee`). FastAPI RBAC, §12 validation order, read/SLO/PATCH/health routes & HAProxy config green. Proceeding to `B09` next toward `B14` (Gate 3).
   - `[2026-12-04 20:19]` Claimed `B09` on `dev`, branching `feat/B09-change-sources-and-git-saga-adapters`.
+  - `[2026-12-04 20:24]` `B09` squash-merged to `dev` (commit `6fbb571`). 4-source `ChangeEvent`, `GET /revisions`, `POST /incidents/{id}/attribution`, and bare-Git PR/CI/sync Saga adapters green. Proceeding to `B10` next.
 <!-- AGENT-1-END -->
 
 ---
