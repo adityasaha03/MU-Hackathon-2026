@@ -32,7 +32,7 @@ Make illegal §9 incident transitions impossible by construction, build the orde
 - `verify_recovery(before_slo, after_slo, cause_removed, hold_seconds, coverage_pct, retry_metrics) -> VerificationOutcome` (detects metastable storm Case M: `cause_removed=True, symptom_resolved=False` -> held load-shedding step, no loop).
 
 ## Tasks
-- [ ] Implement `app/core/domain/state_machine.py` covering all 10 §9 statuses and illegal-transition refusals (`VERIFICATION_REQUIRED`, `INVALID_STATE_TRANSITION`), keeping `processing_status` separate from `decision_status`.
+- [x] Implement `app/core/domain/state_machine.py` covering all 10 §9 statuses and illegal-transition refusals (`VERIFICATION_REQUIRED`, `INVALID_STATE_TRANSITION`), keeping `processing_status` separate from `decision_status`.
 - [ ] Implement `app/core/policies/safety_chain.py` as composable Chain of Responsibility handlers in exact §19 order (`human_recency` <=30 min -> `emergency` declared pattern/change-record ID, NOT bare word `"hotfix"` -> `self_heal_ownership` -> `sync_window` -> `idempotency` -> `blast_radius` -> `autonomy_level` L0–L3 -> `approval`). Every refusal returns `(guard_name, code, message, detail, evidence)`.
 - [ ] Implement `app/core/policies/recovery_ladder.py` & `app/core/stages/decide.py` enforcing ladder order, `idempotency_class`, and `reversibility` on every action.
 - [ ] Implement `app/core/stages/remediate_saga.py` modeling R11 Saga steps (`safety_checkpoint -> revert_pr -> approval_ci -> merge_sync -> verify`) with reverse-order compensation commands (`close_pr`, `compensating_pr`) and Flux 10-minute silent regression / Argo sync-window prediction.
