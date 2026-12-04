@@ -56,7 +56,7 @@
 | [x] | B08 | R2/R10/R15 Reasoning adapters (Gemini, deterministic rules, `llm-faults.json`) & bounded agent loop | P0 | S01, B05 | S02 | 90m | Lane B | @agent-2 | `docs/plan/backend/B08-reasoning-adapters-bounded-agent.md` |
 | [ ] | B09 | 4-source `ChangeEvent` adapters & local Git/PR/CI/sync-controller remediation Saga adapters (`R10`, `R11`) | P0 | B04, B07 | none | 90m | Lane C | | `docs/plan/backend/B09-change-sources-and-git-saga-adapters.md` |
 | [ ] | B10 | Standalone durable Worker process, Action/Approval/Verification/Closure APIs & idempotency (`R5`, `R6`, `R12`, `R17`) | P0 | B02, B04, B06, B09 | none | 90m | Lane A | | `docs/plan/backend/B10-worker-actions-verification-closure.md` |
-| [ ] | B11 | R14 Learning, calibration metrics, correction reuse & post-incident review generator | P0 | B02, B08 | none | 60m | Lane B | | `docs/plan/backend/B11-learning-calibration-reviews.md` |
+| [~] | B11 | R14 Learning, calibration metrics, correction reuse & post-incident review generator | P0 | B02, B08 | none | 60m | Lane B | @agent-2 | `docs/plan/backend/B11-learning-calibration-reviews.md` |
 | [ ] | B12 | R13 Self-observability OTel instrumentation, own SLO, dead-man's switch & 3 firing/clearing alerts | P0 | B06, B07, B10 | none | 75m | Lane C | | `docs/plan/backend/B12-self-observability-alerts.md` |
 | [ ] | B14 | Composition root live adapter swap, `POST /replay` + `POST /agent/control` & E2E backend wiring | P0 | B08, B10, B11, B12 | none | 60m | Lane B | | `docs/plan/backend/B14-composition-root-replay-control.md` |
 | [ ] | B15 | P1 Extensions `E01` (SimPy Digital Twin + bounded AI parameter-synthesis gating, `Q-011`) & `E02` (Checkpoints + Progressive Remediation) | P1 | B10, B14 | none | 90m | Lane A | | `docs/plan/backend/B15-ext-e01-twin-e02-checkpoints.md` |
@@ -73,7 +73,7 @@
 | [x] | F02 | Operations Overview (SLI, counterfactuals, 4 paired burn tiers, live SLO edit) & Service Dependency Map | P0 | F01b | B01, B03, B06 | 90m | Lane D | @agent-2 | `docs/plan/frontend/F02-overview-and-service-map.md` |
 | [x] | F03 | Incident Detail (attribution diff, 4 change sources, clickable PromQL/LogQL/TraceQL evidence, override/NEEDS_REVIEW) | P0 | F01b | B08, B09 | 75m | Lane D | @agent-2 | `docs/plan/frontend/F03-incident-detail-evidence.md` |
 | [x] | F04 | Plans & Approvals (ordered ladder, safety gates, Git PR/CI/sync Saga, idempotent action execution & refusal alerts) | P0 | F01b | B04, B10 | 75m | Lane D | @agent-2 | `docs/plan/frontend/F04-plans-approvals-verification.md` |
-| [~] | F05 | Agent Control (L0–L3, kill switch, trajectory replay), Platform Health (3 alerts) & Learning/Audit (JSONL export, PIR) | P0 | F01b | B11, B12, B14 | 75m | Lane D | @agent-2 | `docs/plan/frontend/F05-agent-control-health-audit.md` |
+| [x] | F05 | Agent Control (L0–L3, kill switch, trajectory replay), Platform Health (3 alerts) & Learning/Audit (JSONL export, PIR) | P0 | F01b | B11, B12, B14 | 75m | Lane D | @agent-2 | `docs/plan/frontend/F05-agent-control-health-audit.md` |
 | [ ] | F06 | Scenario Lab (`A–R`), live API integration (remove `VITE_USE_MOCKS` default), Notifications & Extension panels | P0 | F02, F03, F04, F05, B14 | none | 90m | Lane D | | `docs/plan/frontend/F06-scenario-lab-live-wiring.md` |
 
 ## 6. Testing & Release Chunks
