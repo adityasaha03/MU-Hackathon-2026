@@ -19,6 +19,7 @@ from app.api.routes.health import router as health_router
 from app.api.routes.learning import router as learning_router
 from app.api.routes.ledger import router as ledger_router
 from app.api.routes.lifecycle import router as lifecycle_router
+from app.api.routes.notifications import router as notifications_router
 from app.api.routes.observability import router as observability_router
 from app.api.routes.read import router as read_router
 from app.api.validation import register_exception_handlers
@@ -121,6 +122,7 @@ def create_app(
     application.include_router(observability_router)
     application.include_router(learning_router)
     application.include_router(ledger_router)
+    application.include_router(notifications_router)
     application.include_router(control_router)
     return application
 
