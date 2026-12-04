@@ -30,9 +30,9 @@ Compute honest edge SLIs from both `request_observations` and `metric_series`, t
 ## Tasks
 - [x] Implement Strategy + Specification exclusion rules (`exclude_canary`, `exclude_mesh_rate_limit`, `exclude_retry_attempts`) in `app/core/policies/exclusions.py` computing per-rule removed IDs/counts, overlap matrix, counterfactual SLI if each rule is disabled, plus separate `canary_error_rate` and `shed_rate` (Errata #9).
 - [ ] Implement `evaluate_from_requests` and `evaluate_from_metrics` in `app/core/stages/observe.py` using `Decimal` arithmetic (`0` denominator -> `unknown`, never `NaN`). Off-path services (`settlement-service`, `notification-service`, `fx-rates-cache`) return internal health metrics with `edge_sli = None`.
-- [ ] Implement 4-tier paired-window ladder (`1h+5m @ 14.4x`, `6h+30m @ 6x`, `24h+2h @ 3x`, `72h+6h @ 1x`) in `app/core/policies/burn_ladder.py` requiring both windows burning together, computing coverage %, and labeling 5-minute fixture 1h assumption explicitly (Errata #5: `11.8x` with 55 clean prior minutes).
+- [x] Implement 4-tier paired-window ladder (`1h+5m @ 14.4x`, `6h+30m @ 6x`, `24h+2h @ 3x`, `72h+6h @ 1x`) in `app/core/policies/burn_ladder.py` requiring both windows burning together, computing coverage %, and labeling 5-minute fixture 1h assumption explicitly (Errata #5: `11.8x` with 55 clean prior minutes).
 - [ ] Implement R8 72h 1-minute counter evaluator: counter-reset aware delta (`curr < prev` -> reset), scrape-gap detection (`missing interval` -> `NO_DATA_GAP` alert, never false zero), route `p99` latency SLI (detecting queueing before first 503), per-merchant SLI (`M-1007` 100% failure inside healthy aggregate), low-traffic guard, and `Occurrences` vs `Timeslices` mode.
-- [ ] Implement validated `export_openslo_yaml` and `export_prometheus_rules_yaml` reflecting dynamic `SLOConfig` changes (e.g. `99.9% -> 99%`).
+- [x] Implement validated `export_openslo_yaml` and `export_prometheus_rules_yaml` reflecting dynamic `SLOConfig` changes (e.g. `99.9% -> 99%`).
 - [ ] Write thorough unit tests across all 3 test files covering A–D math (Errata #1 & #4), zero denominator, config change `99.9% -> 99%`, resets, gaps, `M-1007`, low-traffic guard, and latency-only breach (Case N).
 
 ## Done when
