@@ -23,9 +23,9 @@ Create the specification-driven pytest suite verifying every mandated §11–§1
 - Exercises the FastAPI app (when `B06` exists) or pure domain/fixture helpers (`S01`, `S02`) against exact §12 JSON fixtures and §13/§17 acceptance math.
 
 ## Tasks
-- [ ] Create `tests/conftest.py` loading §12 exact worked payloads (`POST /incidents/INC-004/attribution` and failing `POST /incidents/INC-004/actions`) as immutable test fixtures, plus isolated test DB URL (`POSTGRES_TEST_URL`).
-- [ ] Write `tests/contract/test_mandated_api.py` covering all 14 §11 endpoints, error shape (`error`, `message`, `detail`), 5-step validation order (checking `idempotency` BEFORE `state preconditions` so a replay after `VERIFYING`/`RESOLVED` returns `200`, not `409`), and all 4 distinct `409` reasons (`APPROVAL_REQUIRED`, `INVALID_STATE_TRANSITION`, `RECENT_HUMAN_CHANGE`, `SELF_HEAL_CONFLICT`, `VERIFICATION_REQUIRED`). Mark unbuilt HTTP route tests with `pytest.mark.skip(reason="pending B06/B10")`.
-- [ ] Write `tests/scenarios/test_baseline_a_to_h.py` asserting exact Problem Statement + §17 errata assertions for Scenarios A–H (including shuffled/renamed ID invariance checks so hard-coded IDs fail immediately).
+- [x] Create `tests/conftest.py` loading §12 exact worked payloads (`POST /incidents/INC-004/attribution` and failing `POST /incidents/INC-004/actions`) as immutable test fixtures, plus isolated test DB URL (`POSTGRES_TEST_URL`).
+- [x] Write `tests/contract/test_mandated_api.py` covering all 14 §11 endpoints, error shape (`error`, `message`, `detail`), 5-step validation order (checking `idempotency` BEFORE `state preconditions` so a replay after `VERIFYING`/`RESOLVED` returns `200`, not `409`), and all 4 distinct `409` reasons (`APPROVAL_REQUIRED`, `INVALID_STATE_TRANSITION`, `RECENT_HUMAN_CHANGE`, `SELF_HEAL_CONFLICT`, `VERIFICATION_REQUIRED`). Mark unbuilt HTTP route tests with `pytest.mark.skip(reason="pending B06/B10")`.
+- [x] Write `tests/scenarios/test_baseline_a_to_h.py` asserting exact Problem Statement + §17 errata assertions for Scenarios A–H (including shuffled/renamed ID invariance checks so hard-coded IDs fail immediately).
 
 ## Done when
 - `pytest tests/contract/test_mandated_api.py tests/scenarios/test_baseline_a_to_h.py` exits `0` (with only explicitly tagged `pending B06/B10` tests skipped, zero unexpected failures)
