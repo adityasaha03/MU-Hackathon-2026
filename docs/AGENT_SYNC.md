@@ -86,6 +86,16 @@ To guarantee zero code merge conflicts between `feat/*` branches:
 > - **Publish C files:** Chunk specs for `T02`, `T03`, `R01`, `R02`, `R03` are not yet in `docs/plan/`; ensure they are published to `dev` before agents reach those steps.
 > - **Human P0 tasks:** `H02` (`.env` `GEMINI_API_KEY` + Docker), `H03` (branch protection + `Q-010`), and `H05` (final `dev -> main` merge after `R03`) run alongside the two agent lanes.
 
+### P1 & P2 Workflows (Unlocked — All P0 Chunks `[x]`)
+
+| Agent | Order | Chunk | Pri | Needs | Exclusive Paths | Key Deliverable |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Agent 2** | **1** | `B15` | P1 | `B10`, `B14` ✓ | `extensions/twin/`, `extensions/checkpoints/`, `app/core/stages/decide.py`, `app/core/policies/safety_chain.py`, `app/core/policies/guardrails.py`, `config/extensions.yaml` | `E01` SimPy Digital Twin (`Q-011` bounded AI parameter-synthesis gating) & `E02` Checkpoints + Progressive Remediation |
+| **Agent 1** | **1** | `B17` | P1 | `B02`, `B05`, `B14` ✓ | `extensions/ledger/`, `infra/besu/`, `migrations/` (E05 additive), `app/api/routes/audit_ledger.py` | `E05` Besu 4-validator QBFT, `AuditAnchor`, `ApprovalReceipt`, `ModelRegistry` & DLP verify |
+| **Agent 2** | **2** | `B16` | P1 | `B11`, `B15` | `extensions/learning/`, `extensions/federation/`, `app/api/routes/learning.py` | `E03` Tabular Q-Learning RL & `E04` Flower 3-client FedAvg |
+| **Agent 2** | **3** | `T04` | P1 | `B15`, `B16`, `B17`, `T02` ✓ | `tests/integration/test_x0*.py`, `tests/integration/test_extensions_suite.py`, `tests/integration/test_tg01_tg12.py` | `X01–X07` P1 extension integration proofs & `TG01–TG12` P2 tests (if `B18` built) |
+| **Agent 1** | **2 (last)** | `B18` | P2 | `B14`, `T02`, `T03` ✓, `E01–E05`, `H04` | `app/adapters/notifications/`, `app/api/routes/notifications.py` | Optional Telegram notify-only adapter (`notifications.telegram: false` default) |
+
 ---
 
 ## 4. Quick-Start Onboarding Context for Agent 2
