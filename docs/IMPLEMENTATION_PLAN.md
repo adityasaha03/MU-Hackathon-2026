@@ -61,7 +61,7 @@
 | [x] | B14 | Composition root live adapter swap, `POST /replay` + `POST /agent/control` & E2E backend wiring | P0 | B08, B10, B11, B12 | none | 60m | Lane B | @agent-1 | `docs/plan/backend/B14-composition-root-replay-control.md` |
 | [x] | B15 | P1 Extensions `E01` (SimPy Digital Twin + bounded AI parameter-synthesis gating, `Q-011`) & `E02` (Checkpoints + Progressive Remediation) | P1 | B10, B14 | none | 90m | Lane A | @agent-2 | `docs/plan/backend/B15-ext-e01-twin-e02-checkpoints.md` |
 | [x] | B16 | P1 Extensions `E03` (Tabular Q-Learning RL) & `E04` (Flower Federated Learning 3-client FedAvg) | P1 | B11, B15 | none | 90m | Lane B | @agent-2 | `docs/plan/backend/B16-ext-e03-rl-e04-federation.md` |
-| [ ] | B17 | P1 Extension `E05` (Besu 4-validator QBFT, `AuditAnchor`, `ApprovalReceipt`, `ModelRegistry` & DLP verify) | P1 | B02, B05, B14 | none | 90m | Lane C | | `docs/plan/backend/B17-ext-e05-blockchain-privacy.md` |
+| [~] | B17 | P1 Extension `E05` (Besu 4-validator QBFT, `AuditAnchor`, `ApprovalReceipt`, `ModelRegistry` & DLP verify) | P1 | B02, B05, B14 | none | 90m | Lane C | @agent-1 | `docs/plan/backend/B17-ext-e05-blockchain-privacy.md` |
 | [ ] | B18 | P2 Optional Telegram notify-only adapter (`TG01–TG12`, built ONLY after `G5` & `E01–E05` verified) | P2 | B14, T02, T03 | none | 75m | Lane C | | `docs/plan/backend/B18-p2-telegram-notifier.md` |
 
 ## 5. Frontend Chunks (`web/`)
