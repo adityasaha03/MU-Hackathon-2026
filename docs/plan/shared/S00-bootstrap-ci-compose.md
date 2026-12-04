@@ -28,7 +28,7 @@ Every agent can clone `dev`, run `uv sync`, `ruff`, `mypy`, `pytest tests/archit
 - Provides `config/extensions.yaml` with all P1/P2 flags defaulting to `false` (except `notifications.inapp: true` and `privacy.*: true`).
 
 ## Tasks
-- [ ] Create `.python-version` (`3.12`), `pyproject.toml` (Python `>=3.12`, FastAPI, Uvicorn, Pydantic v2, SQLAlchemy, psycopg3, Alembic, httpx, structlog, pyyaml, google-genai, pytest, ruff, mypy), and generate `uv.lock`.
+- [x] Create `.python-version` (`3.12`), `pyproject.toml` (Python `>=3.12`, FastAPI, Uvicorn, Pydantic v2, SQLAlchemy, psycopg3, Alembic, httpx, structlog, pyyaml, google-genai, pytest, ruff, mypy), and generate `uv.lock`.
 - [ ] Create directory skeleton (`app/core/{domain,ports,policies,stages,events}/`, `app/adapters/...`, `app/api/`, `app/worker/`, `app/bootstrap/`, `extensions/`, `tests/{unit,contract,architecture,replay,chaos,scenarios,integration}/`, `docs/{adr,c4,evidence}/`) with `__init__.py` files.
 - [ ] Create `.env.example` (keys from `docs/ARCHITECTURE.md` §8 with placeholder values only) and update `.gitignore` (keep `docs/reference/`, add `.env`, `.venv/`, `node_modules/`, `__pycache__/`, `.pytest_cache/`, `.mypy_cache/`).
 - [ ] Create `config/slo.yaml` (default 99.9%, 30d window, 4 burn tiers, exclusion rules), `config/policies.yaml` (30m human recency, `EMERGENCY-` pattern, agent budgets: 12 steps, 20 tool calls, 8000 tokens, 120s, 3 actions/hr/incident), `config/roles.yaml` (6 seeded roles), `config/adapters.yaml`, and `config/extensions.yaml`.
