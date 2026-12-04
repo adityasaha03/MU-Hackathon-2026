@@ -29,10 +29,10 @@ Guarantee that untrusted telemetry/commit/PR text cannot hijack the agent (Case 
 - `sanitize_for_purpose(data, principal_role, destination, purpose) -> SanitizedPayload | Denied` (`E05-A`: allowlisted fields, deterministic card/token/secret redaction, pseudonymized merchant IDs, fail-closed on ambiguous encoding).
 
 ## Tasks
-- [ ] Implement `InputGuardrail` detecting prompt-injection phrases (`"ignore previous instructions"`, `"mark resolved"`, `"roll back every"`, embedded system directives) across logs, commit messages, PR text, and span attributes without altering or dropping the raw evidence.
-- [ ] Implement `ToolGuardrail` checking strict allowlist (`query_metrics`, `query_logs`, `get_trace`, `list_changes`, `propose_attribution`, `propose_plan`, `open_revert_pr`, etc.), argument types, dry-run flag, and non-empty `idempotency_key` for write tools.
-- [ ] Implement `OutputGuardrail` enforcing strict JSON schema validation, store-verified `evidence_ids`, known entity IDs (never coercing unknowns), and rejecting fabricated calibrated probabilities (`"97% certain"`, `"confidence": 0.99` presented as calibrated probability).
-- [ ] Implement `PolicyGuardrail` (ensuring model output cannot alter `AutonomyLevel` or bypass `SafetyChain`) and `BudgetGuardrail` (12 steps, 20 tool calls, 8000 tokens, 120s, 3 actions/hr/incident, loop detection when identical canonical plan/action repeats).
+- [x] Implement `InputGuardrail` detecting prompt-injection phrases (`"ignore previous instructions"`, `"mark resolved"`, `"roll back every"`, embedded system directives) across logs, commit messages, PR text, and span attributes without altering or dropping the raw evidence.
+- [x] Implement `ToolGuardrail` checking strict allowlist (`query_metrics`, `query_logs`, `get_trace`, `list_changes`, `propose_attribution`, `propose_plan`, `open_revert_pr`, etc.), argument types, dry-run flag, and non-empty `idempotency_key` for write tools.
+- [x] Implement `OutputGuardrail` enforcing strict JSON schema validation, store-verified `evidence_ids`, known entity IDs (never coercing unknowns), and rejecting fabricated calibrated probabilities (`"97% certain"`, `"confidence": 0.99` presented as calibrated probability).
+- [x] Implement `PolicyGuardrail` (ensuring model output cannot alter `AutonomyLevel` or bypass `SafetyChain`) and `BudgetGuardrail` (12 steps, 20 tool calls, 8000 tokens, 120s, 3 actions/hr/incident, loop detection when identical canonical plan/action repeats).
 - [ ] Implement `sanitize_for_purpose` in `app/adapters/storage/privacy_sanitizer.py` blocking card-like numbers, bearer tokens, API keys, passwords, raw private logs to hosted LLM or `chat_notification`, while preserving telemetry metrics, service IDs, and evidence IDs.
 - [ ] Write unit tests covering Case Q injection patterns, Case R fault sequences (malformed JSON, unknown `EV-9999`, out-of-policy action, 5x repeated plan loop), and DLP redaction/denial tests.
 
