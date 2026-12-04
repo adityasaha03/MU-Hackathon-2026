@@ -51,7 +51,7 @@
 | [x] | B03 | Pure blast-radius traversal, retry amplification & severity engine (`R3`) | P0 | S01 | none | 60m | Lane A | @rohan | `docs/plan/backend/B03-blast-radius-severity-engine.md` |
 | [x] | B04 | Safety Chain of Responsibility, recovery ladder, Saga orchestrator & §9 State Machine (`R4`, `R11`, `R12`) | P0 | S01 | none | 90m | Lane A | @rohan | `docs/plan/backend/B04-safety-chain-ladder-state-machine.md` |
 | [x] | B05 | R16 5 external guardrails (Input/Tool/Output/Policy/Budget) & E05-A `sanitize_for_purpose` boundary | P0 | S01 | none | 75m | Lane B | @rohan | `docs/plan/backend/B05-guardrails-privacy-boundary.md` |
-| [ ] | B06 | FastAPI driving adapter: mandated GET/PATCH routes, RBAC, 5-step validator, health probes & HAProxy (`R17`) | P0 | B01, B02, B03 | none | 90m | Lane C | | `docs/plan/backend/B06-fastapi-api-rbac-haproxy.md` |
+| [~] | B06 | FastAPI driving adapter: mandated GET/PATCH routes, RBAC, 5-step validator, health probes & HAProxy (`R17`) | P0 | B01, B02, B03 | none | 90m | Lane C | @agent-1 | `docs/plan/backend/B06-fastapi-api-rbac-haproxy.md` |
 | [x] | B07 | Real OpenTelemetry Collector contrib, Prometheus, Loki, Tempo & live query adapters (`R7`, `R9`) | P0 | S00 | S01 | 90m | Lane C | @rohan | `docs/plan/backend/B07-otel-collector-telemetry-stack.md` |
 | [x] | B08 | R2/R10/R15 Reasoning adapters (Gemini, deterministic rules, `llm-faults.json`) & bounded agent loop | P0 | S01, B05 | S02 | 90m | Lane B | @agent-2 | `docs/plan/backend/B08-reasoning-adapters-bounded-agent.md` |
 | [ ] | B09 | 4-source `ChangeEvent` adapters & local Git/PR/CI/sync-controller remediation Saga adapters (`R10`, `R11`) | P0 | B04, B07 | none | 90m | Lane C | | `docs/plan/backend/B09-change-sources-and-git-saga-adapters.md` |
