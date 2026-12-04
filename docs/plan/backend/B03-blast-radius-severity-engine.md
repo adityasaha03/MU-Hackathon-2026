@@ -27,11 +27,11 @@ Compute exact affected services/routes/journeys/replicas via directed dependency
 - `correlate_alert_storm(alerts, topology) -> list[IncidentGroup]` (groups 15/22 alerts in Case O into 1 supported upstream incident using dynamic topology).
 
 ## Tasks
-- [ ] Implement directed graph traversal in `app/core/stages/correlate_blast.py` supporting arbitrary topology sizes (8 baseline + 22 services in Case O). Never expand blast radius to unrelated services sharing a namespace, team, or reverse dependency.
-- [ ] Implement exact identity matching (`fx-rates-service` != `fx-rates-cache`) in `app/core/policies/severity.py`; reject fuzzy name matching.
-- [ ] Implement `compute_retry_amplification` computing both `attempts_per_failed_request` (`3` in Case D) and `total / (total - retry)` (`32400 / 30000 = 1.08x` in Case D) from `upstream_rq_retry` / `upstream_rq_total` and request rows without double-charging error budget.
-- [ ] Implement `assign_severity`: `SEV-1` when edge burn tier fires; `SEV-2` when degraded subset (1/6 crashed pod in Case E, canary, single internal dependency, or slow latency subset on 2 routes in Case N); `SEV-3` for anomaly with zero user-visible impact; `UNATTRIBUTED` when evidence insufficient. Include human-readable `severity_reason`.
-- [ ] Implement Case O alert-storm correlation grouping widespread downstream alerts sharing one proven upstream dependency/cause.
+- [x] Implement directed graph traversal in `app/core/stages/correlate_blast.py` supporting arbitrary topology sizes (8 baseline + 22 services in Case O). Never expand blast radius to unrelated services sharing a namespace, team, or reverse dependency.
+- [x] Implement exact identity matching (`fx-rates-service` != `fx-rates-cache`) in `app/core/policies/severity.py`; reject fuzzy name matching.
+- [x] Implement `compute_retry_amplification` computing both `attempts_per_failed_request` (`3` in Case D) and `total / (total - retry)` (`32400 / 30000 = 1.08x` in Case D) from `upstream_rq_retry` / `upstream_rq_total` and request rows without double-charging error budget.
+- [x] Implement `assign_severity`: `SEV-1` when edge burn tier fires; `SEV-2` when degraded subset (1/6 crashed pod in Case E, canary, single internal dependency, or slow latency subset on 2 routes in Case N); `SEV-3` for anomaly with zero user-visible impact; `UNATTRIBUTED` when evidence insufficient. Include human-readable `severity_reason`.
+- [x] Implement Case O alert-storm correlation grouping widespread downstream alerts sharing one proven upstream dependency/cause.
 - [ ] Write unit tests covering Case D, Case E (1/6 `CrashLoopBackOff` -> `SEV-2` naming exact pod, zero budget burn), Case N (2 slow routes only), Case O (15/22 alerts -> 1 incident), `fx-rates` trap, and high-error-count batch job staying `SEV-3`.
 
 ## Done when
