@@ -1,0 +1,182 @@
+name: cha-bagan-ops-ai
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-chabagan}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-chabagan_dev_only}
+      POSTGRES_DB: ${POSTGRES_DB:-cha_bagan_dev}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-chabagan} -d ${POSTGRES_DB:-cha_bagan_dev}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - ops-net
+
+  collector:
+    image: otel/opentelemetry-collector-contrib:0.114.0
+    command: ["--config=/etc/otelcol-contrib/config.yaml"]
+    volumes:
+      - ../collector/otel-collector-config.yaml:/etc/otelcol-contrib/config.yaml:ro
+    ports:
+      - "${OTEL_GRPC_PORT:-4317}:4317"
+      - "${OTEL_HTTP_PORT:-4318}:4318"
+      - "${OTEL_PROM_PORT:-8889}:8889"
+    depends_on:
+      - metrics
+      - logs
+      - traces
+    networks:
+      - ops-net
+
+  metrics:
+    image: prom/prometheus:v3.0.1
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--web.enable-remote-write-receiver"
+    volumes:
+      - ../prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - promdata:/prometheus
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
+    networks:
+      - ops-net
+
+  logs:
+    image: grafana/loki:3.3.0
+    command: ["-config.file=/etc/loki/local-config.yaml"]
+    volumes:
+      - ../loki/loki-config.yaml:/etc/loki/local-config.yaml:ro
+      - lokidata:/loki
+    ports:
+      - "${LOKI_PORT:-3100}:3100"
+    networks:
+      - ops-net
+
+  traces:
+    image: grafana/tempo:2.6.1
+    command: ["-config.file=/etc/tempo.yaml"]
+    volumes:
+      - ../tempo/tempo-config.yaml:/etc/tempo.yaml:ro
+      - tempodata:/var/tempo
+    ports:
+      - "${TEMPO_PORT:-3200}:3200"
+    networks:
+      - ops-net
+
+  git:
+    build:
+      context: ../..
+      dockerfile: infra/git-sandbox/Dockerfile
+    environment:
+      GIT_SANDBOX_PORT: "8090"
+    ports:
+      - "${GIT_SANDBOX_PORT:-8090}:8090"
+    volumes:
+      - gitdata:/var/lib/git-sandbox
+    networks:
+      - ops-net
+
+  api-1:
+    build:
+      context: ../..
+      dockerfile: infra/compose/Dockerfile.api
+    environment:
+      API_INSTANCE_ID: "api-1"
+      API_PORT: "8000"
+      POSTGRES_URL: postgresql+psycopg://${POSTGRES_USER:-chabagan}:${POSTGRES_PASSWORD:-chabagan_dev_only}@db:5432/${POSTGRES_DB:-cha_bagan_dev}
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://collector:4317
+      PROMETHEUS_URL: http://metrics:9090
+      LOKI_URL: http://logs:3100
+      TEMPO_URL: http://traces:3200
+      GIT_SANDBOX_URL: http://git:8090
+      AUTH_SIGNING_SECRET: ${AUTH_SIGNING_SECRET:-replace-with-local-dev-hmac-secret-32-bytes}
+      AUTH_DEV_HEADER: ${AUTH_DEV_HEADER:-true}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      REASONING_ADAPTER: ${REASONING_ADAPTER:-rules}
+      TELEMETRY_ADAPTER: ${TELEMETRY_ADAPTER:-fixture}
+      REMEDIATION_ADAPTER: ${REMEDIATION_ADAPTER:-sim}
+    ports:
+      - "${API_1_PORT:-8001}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - ops-net
+
+  api-2:
+    build:
+      context: ../..
+      dockerfile: infra/compose/Dockerfile.api
+    environment:
+      API_INSTANCE_ID: "api-2"
+      API_PORT: "8000"
+      POSTGRES_URL: postgresql+psycopg://${POSTGRES_USER:-chabagan}:${POSTGRES_PASSWORD:-chabagan_dev_only}@db:5432/${POSTGRES_DB:-cha_bagan_dev}
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://collector:4317
+      PROMETHEUS_URL: http://metrics:9090
+      LOKI_URL: http://logs:3100
+      TEMPO_URL: http://traces:3200
+      GIT_SANDBOX_URL: http://git:8090
+      AUTH_SIGNING_SECRET: ${AUTH_SIGNING_SECRET:-replace-with-local-dev-hmac-secret-32-bytes}
+      AUTH_DEV_HEADER: ${AUTH_DEV_HEADER:-true}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      REASONING_ADAPTER: ${REASONING_ADAPTER:-rules}
+      TELEMETRY_ADAPTER: ${TELEMETRY_ADAPTER:-fixture}
+      REMEDIATION_ADAPTER: ${REMEDIATION_ADAPTER:-sim}
+    ports:
+      - "${API_2_PORT:-8002}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - ops-net
+
+  lb:
+    image: haproxy:3.0-alpine
+    volumes:
+      - ../haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    ports:
+      - "${HAPROXY_PORT:-8000}:8000"
+    depends_on:
+      - api-1
+      - api-2
+    networks:
+      - ops-net
+
+  worker:
+    build:
+      context: ../..
+      dockerfile: infra/compose/Dockerfile.worker
+    environment:
+      POSTGRES_URL: postgresql+psycopg://${POSTGRES_USER:-chabagan}:${POSTGRES_PASSWORD:-chabagan_dev_only}@db:5432/${POSTGRES_DB:-cha_bagan_dev}
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://collector:4317
+      PROMETHEUS_URL: http://metrics:9090
+      LOKI_URL: http://logs:3100
+      TEMPO_URL: http://traces:3200
+      GIT_SANDBOX_URL: http://git:8090
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      REASONING_ADAPTER: ${REASONING_ADAPTER:-rules}
+      TELEMETRY_ADAPTER: ${TELEMETRY_ADAPTER:-fixture}
+      REMEDIATION_ADAPTER: ${REMEDIATION_ADAPTER:-sim}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - ops-net
+
+volumes:
+  pgdata:
+  promdata:
+  lokidata:
+  tempodata:
+  gitdata:
+
+networks:
+  ops-net:
+    driver: bridge
