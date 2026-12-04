@@ -27,11 +27,11 @@ Populate `fixtures/` from `https://github.com/rohan9932/pset_final/tree/main/fix
 - Implements `MetricsQuery`, `LogQuery`, `TraceQuery`, and `ChangeEventPort` against loaded fixture bundles, honoring query filters and recording `QueryRecord`s.
 
 ## Tasks
-- [ ] Write `scripts/fetch_fixtures.py` (or download via git sparse-checkout / GitHub API) to pull the full `fixtures/` directory from `https://github.com/rohan9932/pset_final/tree/main/fixtures`, verify `index.json`, `scenario-A..H.compact.json`, `corrected/`, `advanced/`, `advanced/variants/`, `agentic/llm-faults.json`, and record SHA-256 checksums in `fixtures/PROVENANCE.md`. (Note: if sandbox blocks network, run the fetch step outside sandbox or document exact command.)
-- [ ] Inspect Scenario A's `ConfigRevision` in the downloaded fixtures to verify the exact `http1MaxPendingRequests` old/new values (Errata #3) and log the observed values in `tests/contract/test_fixture_loader.py`.
-- [ ] Implement `app/adapters/fixtures/loader.py`: reconstruct columnar `request_observations` (`id = f"{run_id}:REQ-{n:05d}"`, `timestamp = window.start + offset_seconds` normalized to UTC), preserve raw digest, flag unknown service/object IDs without silent coercion (`REQ-011`).
-- [ ] Implement `app/adapters/fixtures/adapters.py` providing `FixtureMetricsQuery`, `FixtureLogQuery`, `FixtureTraceQuery`, and `FixtureChangeEvent` (covering all 4 change sources when present in advanced fixtures).
-- [ ] Write `tests/contract/test_fixture_loader.py` testing: Scenario A count (30,000 rows, 4,260 errors), Scenario D count (32,400 rows), `corrected/` vs baseline parsing, `agentic/llm-faults.json` loading, shuffled/renamed IDs invariance, and unknown identifier preservation.
+- [x] Write `scripts/fetch_fixtures.py` (or download via git sparse-checkout / GitHub API) to pull the full `fixtures/` directory from `https://github.com/rohan9932/pset_final/tree/main/fixtures`, verify `index.json`, `scenario-A..H.compact.json`, `corrected/`, `advanced/`, `advanced/variants/`, `agentic/llm-faults.json`, and record SHA-256 checksums in `fixtures/PROVENANCE.md`. (Note: if sandbox blocks network, run the fetch step outside sandbox or document exact command.)
+- [x] Inspect Scenario A's `ConfigRevision` in the downloaded fixtures to verify the exact `http1MaxPendingRequests` old/new values (Errata #3) and log the observed values in `tests/contract/test_fixture_loader.py`.
+- [x] Implement `app/adapters/fixtures/loader.py`: reconstruct columnar `request_observations` (`id = f"{run_id}:REQ-{n:05d}"`, `timestamp = window.start + offset_seconds` normalized to UTC), preserve raw digest, flag unknown service/object IDs without silent coercion (`REQ-011`).
+- [x] Implement `app/adapters/fixtures/adapters.py` providing `FixtureMetricsQuery`, `FixtureLogQuery`, `FixtureTraceQuery`, and `FixtureChangeEvent` (covering all 4 change sources when present in advanced fixtures).
+- [x] Write `tests/contract/test_fixture_loader.py` testing: Scenario A count (30,000 rows, 4,260 errors), Scenario D count (32,400 rows), `corrected/` vs baseline parsing, `agentic/llm-faults.json` loading, shuffled/renamed IDs invariance, and unknown identifier preservation.
 
 ## Done when
 - `fixtures/index.json` and `fixtures/PROVENANCE.md` exist with SHA-256 hashes
