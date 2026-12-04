@@ -7,8 +7,9 @@ import json
 import time
 from typing import Any
 
-from app.core.domain.models import Attribution, TrajectoryStep
+from app.core.domain.models import Attribution, OperatorCorrection, TrajectoryStep
 from app.core.ports.reasoning import ReasoningPort, ReasoningProposal
+from app.core.stages.learning import apply_correction_reuse
 
 _FLAG_MECHANISMS: dict[str, tuple[str, tuple[str, ...]]] = {
     "UO": (
@@ -160,6 +161,10 @@ class RulesReasoningAdapter(ReasoningPort):
             sc, rsn = _score_candidate(rev, flags, target_service, metric_names)
             scored.append((sc, rev, rsn))
         scored.sort(key=lambda item: item[0], reverse=True)
+        raw_corrs = context.get("operator_corrections", ())
+        corrections = [c for c in raw_corrs if isinstance(c, OperatorCorrection)]
+        if corrections:
+            scored = apply_correction_reuse(scored, corrections)
 
         best_score, best_rev, best_reasons = scored[0]
         if best_score <= 0:

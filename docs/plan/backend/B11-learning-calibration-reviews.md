@@ -25,10 +25,10 @@ Deliver R14 learning capabilities: compute calibration metrics with explicit den
 - `POST /incidents/{id}/post-incident-review` persists and returns a structured PIR derived solely from `history_events`, `attributions`, `actions`, and `verifications`.
 
 ## Tasks
-- [ ] Implement `app/core/stages/learning.py` computing `attribution_precision`, `correct_abstention_rate`, and `evidence_path_validity` with explicit `{ numerator, denominator, rate }` and `sample_size`.
-- [ ] Implement operator correction lookup & integration hook for `B08` so an earlier stored correction visibly alters attribution ranking/decision on a later changed-ID incident.
-- [ ] Implement `POST /incidents/{id}/post-incident-review` generating timeline, root cause, blast radius, actions taken, verification outcome, and follow-up items strictly from real `history_events`.
-- [ ] Implement `app/api/routes/learning.py` and write `tests/unit/test_learning_calibration.py`.
+- [x] Implement `app/core/stages/learning.py` computing `attribution_precision`, `correct_abstention_rate`, and `evidence_path_validity` with explicit `{ numerator, denominator, rate }` and `sample_size`.
+- [x] Implement operator correction lookup & integration hook for `B08` so an earlier stored correction visibly alters attribution ranking/decision on a later changed-ID incident.
+- [x] Implement `POST /incidents/{id}/post-incident-review` generating timeline, root cause, blast radius, actions taken, verification outcome, and follow-up items strictly from real `history_events`.
+- [x] Implement `app/api/routes/learning.py` and write `tests/unit/test_learning_calibration.py`.
 
 ## Done when
 - `uv run pytest tests/architecture tests/unit/test_learning_calibration.py` passes `100%`
