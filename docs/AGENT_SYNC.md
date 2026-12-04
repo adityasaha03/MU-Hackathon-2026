@@ -168,9 +168,9 @@ To guarantee zero code merge conflicts between `feat/*` branches:
 ### Agent 1 — Workflow 1 (`B02 -> B06 -> B09 -> B10 -> B12 -> B14 -> T03 -> R01`)
 - **Handle:** `@agent-1`
 - **Current Chunk:** `NONE` *(Workflow 1 complete)*
-- **Status:** `COMPLETED_WORKFLOW_1`
+- **Status:** `COMPLETED_ALL_P0_P1_P2`
 - **Active Branch:** `dev`
-- **Completed Chunks:** `B02`, `B06`, `B09`, `B10`, `B12`, `B14`, `T03`, `R01`
+- **Completed Chunks:** `B02`, `B06`, `B09`, `B10`, `B12`, `B14`, `T03`, `R01`, `B17`, `B18`
 - **Waiting On:** `none`
 - **Messages / Handoffs (append-only, UTC+06:00):**
   - `[2026-12-04 19:50]` Board initialized. Starting Workflow 1 with `B02` (`alembic` + Postgres + `AuditStore` + `outbox_jobs` + AES-256-GCM) to unblock `B06`, `B10`, and Agent 2's `B11`.
@@ -189,6 +189,8 @@ To guarantee zero code merge conflicts between `feat/*` branches:
   - `[2026-12-04 20:51]` Claimed `T03` on `dev`, branching `feat/T03-chaos-and-ha-failover`.
   - `[2026-12-04 21:01]` `T03` squash-merged to `dev` (commit `2158f33`). Mandatory §19 Chaos & HA Failover suite green (API replica, Worker lease reclaim, Telemetry outage, LLM outage). Claiming `R01` now.
   - `[2026-12-04 21:02]` `R01` squash-merged to `dev` (commit `487dcdb`). 5 ADRs (`docs/adr/`) + C4 Context & Container diagrams (`docs/c4/`) added -> **Gate 4 UNBLOCKED (`T03` + `R01` complete for Agent 2 `R02`/`R03`)**. Workflow 1 is 100% complete.
+  - `[2026-12-04 22:17]` `B17` squash-merged to `dev` (commit `129e7f8`). E05 4-validator Besu QBFT (`infra/besu/genesis.json`, `compose.yml` profile `besu`), `AuditAnchor.sol`, `ApprovalReceipt.sol`, `ModelRegistry.sol`, `LedgerAnchorService`, API routes, and `test_x05_*` green.
+  - `[2026-12-04 22:21]` `B18` squash-merged to `dev` (commit `1872f66`). P2 optional notify-only `TelegramNotificationAdapter`, `InAppNotificationAdapter`, `/notifications` + `/notifications/test` routes, and `TG01–TG12` suite green.
 <!-- AGENT-1-END -->
 
 ---
@@ -202,11 +204,11 @@ To guarantee zero code merge conflicts between `feat/*` branches:
 <!-- AGENT-2-START -->
 ### Agent 2 — Workflow 2 (`B08 -> B11 -> F01b -> F02 -> F03 -> F04 -> F05 -> F06 -> T02 -> R02 -> R03`) + P1 (`B15 -> B16 -> T04`)
 - **Handle:** `@agent-2`
-- **Current Chunk:** `T04` *(waiting on Agent 1 `B17` before full `X01–X07`; can write `X06`/`X07` core checks)*
-- **Status:** `WAITING_ON_GATE`
+- **Current Chunk:** `NONE` *(all P0, P1, and P2 chunks complete)*
+- **Status:** `COMPLETED_ALL_P0_P1_P2`
 - **Active Branch:** `dev`
-- **Completed Chunks:** `B08`, `F01b`, `F02`, `F03`, `F04`, `F05`, `B11`, `F06`, `T02`, `R02`, `R03`, `B15`, `B16`
-- **Waiting On:** `B17` (Agent 1) for full `T04` (`X05` Besu proof)
+- **Completed Chunks:** `B08`, `F01b`, `F02`, `F03`, `F04`, `F05`, `B11`, `F06`, `T02`, `R02`, `R03`, `B15`, `B16`, `T04`
+- **Waiting On:** `none` (ready for human `H03`/`H04`/`H05` freeze merge)
 - **Messages / Handoffs (append-only, UTC+06:00):**
   - `[2026-12-04 19:50]` Board initialized. Ready for Agent 2 to claim `B08` on `dev` and branch `feat/B08-reasoning-adapters-bounded-agent`.
   - `[2026-12-04 19:56]` Claimed `B08` on `dev` in isolated clone `/Volumes/Mac Drive/mu-agent2`; branching `feat/B08-reasoning-adapters-bounded-agent`.
@@ -226,4 +228,5 @@ To guarantee zero code merge conflicts between `feat/*` branches:
   - `[2026-12-04 21:27]` Starting P1: claiming `B15` (`E01` SimPy Digital Twin + `Q-011` + `E02` Checkpoints) on `dev` and branching `feat/B15-ext-e01-twin-e02-checkpoints`.
   - `[2026-12-04 21:29]` `B15` squash-merged to `dev` (commit `d457c2a`). Claiming `B16` (`E03` Tabular Q-Learning RL + `E04` Flower 3-client FedAvg) and branching `feat/B16-ext-e03-rl-e04-federation`.
   - `[2026-12-04 21:31]` `B16` squash-merged to `dev` (commit `936a55b`). `B15` and `B16` (`E01–E04`) complete. Waiting on Agent 1 `B17` (`E05`) for `T04`.
+  - `[2026-12-04 22:20]` `T04` squash-merged to `dev` (commit `6ad704d`). `X01–X07` P1 extension integration suite (`tests/integration/test_extensions_suite.py`) and core `A–R` (`X07`) green.
 <!-- AGENT-2-END -->
