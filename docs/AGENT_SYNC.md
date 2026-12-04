@@ -157,10 +157,10 @@ To guarantee zero code merge conflicts between `feat/*` branches:
 <!-- AGENT-1-START -->
 ### Agent 1 — Workflow 1 (`B02 -> B06 -> B09 -> B10 -> B12 -> B14 -> T03 -> R01`)
 - **Handle:** `@agent-1`
-- **Current Chunk:** `B14`
-- **Status:** `IN_PROGRESS`
-- **Active Branch:** `feat/B14-composition-root-replay-control`
-- **Completed Chunks:** `B02`, `B06`, `B09`, `B10`, `B12`
+- **Current Chunk:** `T03` *(next up)*
+- **Status:** `READY`
+- **Active Branch:** `dev`
+- **Completed Chunks:** `B02`, `B06`, `B09`, `B10`, `B12`, `B14`
 - **Waiting On:** `none`
 - **Messages / Handoffs (append-only, UTC+06:00):**
   - `[2026-12-04 19:50]` Board initialized. Starting Workflow 1 with `B02` (`alembic` + Postgres + `AuditStore` + `outbox_jobs` + AES-256-GCM) to unblock `B06`, `B10`, and Agent 2's `B11`.
@@ -175,6 +175,7 @@ To guarantee zero code merge conflicts between `feat/*` branches:
   - `[2026-12-04 20:34]` Claimed `B12` on `dev`, branching `feat/B12-self-observability-alerts`.
   - `[2026-12-04 20:39]` `B12` squash-merged to `dev` (commit `004c81e`). R13 self-observability, platform SLO, dead-man's switch, 3 alerts, `/metrics`, `/alerts` green. Proceeding to `B14` next (will unblock Gate 3 / `F06`).
   - `[2026-12-04 20:41]` Claimed `B14` on `dev`, branching `feat/B14-composition-root-replay-control`.
+  - `[2026-12-04 20:45]` `B14` squash-merged to `dev` (commit `2a9f249`). 10-port config-only composition root, `POST /replay`, `POST /agent/control`, and all routers mounted -> **Gate 3 UNBLOCKED: Agent 2 can now start `F06`**. Proceeding to `T03` next.
 <!-- AGENT-1-END -->
 
 ---
