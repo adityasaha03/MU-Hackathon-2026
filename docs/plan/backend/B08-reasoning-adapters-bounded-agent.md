@@ -28,11 +28,11 @@ Implement the `Reasoning` port with 3 swappable adapters (`gemini`, `rules`, `fa
 - `AgentLoop.run_step(...)` emits structured `TrajectoryStep` records (`input_digest`, `reasoning_summary`, `tool`, `args`, `result`, `guard_decisions`, `duration_ms`, `tokens_used`) and delegates every guard check to `B05`.
 
 ## Tasks
-- [ ] Implement `app/adapters/reasoning/rules_adapter.py` classifying `5xx/429` by `response_flags x reporter`, ranking candidate changes by mechanism/path/discriminators, requiring `>=1` metric + log + trace + ruled-out alternative, and abstaining with `NEEDS_REVIEW` + named missing evidence when insufficient (Case P).
-- [ ] Implement `app/adapters/reasoning/gemini_adapter.py` calling Gemini with strict JSON schema output and calling `B05` `sanitize_for_purpose` prior to sending telemetry/snippets.
-- [ ] Implement `app/adapters/reasoning/fault_adapter.py` driven by `fixtures/agentic/llm-faults.json` for deterministic fault/chaos testing.
-- [ ] Implement `app/core/stages/agent_loop.py` integrating `B05` Input/Tool/Output/Policy/Budget guardrails, `L0–L3` autonomy checkpoints, and immediate `L0` kill-switch halt within 1 step.
-- [ ] Write `tests/unit/test_attribution_and_agent_loop.py` & `tests/contract/test_reasoning_ports.py` covering Cases I–L, P, Q (prompt injection ignored), R (budget/loop halt & escalate), and fault adapter fallback.
+- [x] Implement `app/adapters/reasoning/rules_adapter.py` classifying `5xx/429` by `response_flags x reporter`, ranking candidate changes by mechanism/path/discriminators, requiring `>=1` metric + log + trace + ruled-out alternative, and abstaining with `NEEDS_REVIEW` + named missing evidence when insufficient (Case P).
+- [x] Implement `app/adapters/reasoning/gemini_adapter.py` calling Gemini with strict JSON schema output and calling `B05` `sanitize_for_purpose` prior to sending telemetry/snippets.
+- [x] Implement `app/adapters/reasoning/fault_adapter.py` driven by `fixtures/agentic/llm-faults.json` for deterministic fault/chaos testing.
+- [x] Implement `app/core/stages/agent_loop.py` integrating `B05` Input/Tool/Output/Policy/Budget guardrails, `L0–L3` autonomy checkpoints, and immediate `L0` kill-switch halt within 1 step.
+- [x] Write `tests/unit/test_attribution_and_agent_loop.py` & `tests/contract/test_reasoning_ports.py` covering Cases I–L, P, Q (prompt injection ignored), R (budget/loop halt & escalate), and fault adapter fallback.
 
 ## Done when
 - `uv run pytest tests/architecture tests/unit/test_attribution_and_agent_loop.py tests/contract/test_reasoning_ports.py` passes `100%`
