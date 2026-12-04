@@ -26,10 +26,10 @@ Implement the Incidents list and Incident Detail workspace displaying blast radi
 - Displays BST (`UTC+06:00`) timestamps via `formatBstTimestamp` and explicit query gaps (`gaps[]`) when any telemetry source is degraded.
 
 ## Tasks
-- [ ] Implement `IncidentsListPage.tsx` with severity (`SEV-1`..`SEV-3`, `UNATTRIBUTED`), status (§9 10-status badges), service filter, and BST timestamps.
-- [ ] Implement `IncidentDetailPage.tsx` & `AttributionPanel.tsx` showing exact config diff, `ruled_out` alternatives, `NEEDS_REVIEW` missing-evidence prompt, and authorized (`sre`/`platform_engineer`/`service_owner`) override/decline form.
-- [ ] Implement `EvidenceTabs.tsx` showing linked metrics, logs, traces, `query_records` (exact PromQL/LogQL/TraceQL queries & latency), explicit `gaps`, and all 4 `sources_searched` from `GET /revisions`.
-- [ ] Wire routes in `web/src/app/App.tsx` and write `web/tests/incidents.test.tsx`.
+- [x] Implement `IncidentsListPage.tsx` with severity (`SEV-1`..`SEV-3`, `UNATTRIBUTED`), status (§9 10-status badges), service filter, and BST timestamps.
+- [x] Implement `IncidentDetailPage.tsx` & `AttributionPanel.tsx` showing exact config diff, `ruled_out` alternatives, `NEEDS_REVIEW` missing-evidence prompt, and authorized (`sre`/`platform_engineer`/`service_owner`) override/decline form.
+- [x] Implement `EvidenceTabs.tsx` showing linked metrics, logs, traces, `query_records` (exact PromQL/LogQL/TraceQL queries & latency), explicit `gaps`, and all 4 `sources_searched` from `GET /revisions`.
+- [x] Wire routes in `web/src/app/App.tsx` and write `web/tests/incidents.test.tsx`.
 
 ## Done when
 - `pnpm --dir web exec tsc --noEmit`, `pnpm --dir web lint`, `pnpm --dir web test`, and `pnpm --dir web build` exit `0`

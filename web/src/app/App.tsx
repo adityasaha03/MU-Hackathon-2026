@@ -1,5 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 import { AppShell } from "./AppShell";
+import { IncidentDetailPage } from "@/features/incidents/IncidentDetailPage";
+import { IncidentsListPage } from "@/features/incidents/IncidentsListPage";
 import { OverviewPage } from "@/features/overview/OverviewPage";
 import { PlaceholderPage } from "@/features/overview/PlaceholderPage";
 import { ServiceMapPage } from "@/features/service-map/ServiceMapPage";
@@ -12,15 +14,8 @@ export function App() {
         <Route path="/overview" element={<OverviewPage />} />
         <Route path="/topology" element={<ServiceMapPage />} />
         <Route path="/service-map" element={<ServiceMapPage />} />
-        <Route
-          path="/incidents"
-          element={
-            <PlaceholderPage
-              title="Incidents"
-              description="Incident list, attribution diff, and PromQL/LogQL/TraceQL evidence."
-            />
-          }
-        />
+        <Route path="/incidents" element={<IncidentsListPage />} />
+        <Route path="/incidents/:id" element={<IncidentDetailPage />} />
         <Route
           path="/plans"
           element={
