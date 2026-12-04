@@ -53,7 +53,7 @@
 | [x] | B05 | R16 5 external guardrails (Input/Tool/Output/Policy/Budget) & E05-A `sanitize_for_purpose` boundary | P0 | S01 | none | 75m | Lane B | @rohan | `docs/plan/backend/B05-guardrails-privacy-boundary.md` |
 | [ ] | B06 | FastAPI driving adapter: mandated GET/PATCH routes, RBAC, 5-step validator, health probes & HAProxy (`R17`) | P0 | B01, B02, B03 | none | 90m | Lane C | | `docs/plan/backend/B06-fastapi-api-rbac-haproxy.md` |
 | [x] | B07 | Real OpenTelemetry Collector contrib, Prometheus, Loki, Tempo & live query adapters (`R7`, `R9`) | P0 | S00 | S01 | 90m | Lane C | @rohan | `docs/plan/backend/B07-otel-collector-telemetry-stack.md` |
-| [~] | B08 | R2/R10/R15 Reasoning adapters (Gemini, deterministic rules, `llm-faults.json`) & bounded agent loop | P0 | S01, B05 | S02 | 90m | Lane B | @agent-2 | `docs/plan/backend/B08-reasoning-adapters-bounded-agent.md` |
+| [x] | B08 | R2/R10/R15 Reasoning adapters (Gemini, deterministic rules, `llm-faults.json`) & bounded agent loop | P0 | S01, B05 | S02 | 90m | Lane B | @agent-2 | `docs/plan/backend/B08-reasoning-adapters-bounded-agent.md` |
 | [ ] | B09 | 4-source `ChangeEvent` adapters & local Git/PR/CI/sync-controller remediation Saga adapters (`R10`, `R11`) | P0 | B04, B07 | none | 90m | Lane C | | `docs/plan/backend/B09-change-sources-and-git-saga-adapters.md` |
 | [ ] | B10 | Standalone durable Worker process, Action/Approval/Verification/Closure APIs & idempotency (`R5`, `R6`, `R12`, `R17`) | P0 | B02, B04, B06, B09 | none | 90m | Lane A | | `docs/plan/backend/B10-worker-actions-verification-closure.md` |
 | [ ] | B11 | R14 Learning, calibration metrics, correction reuse & post-incident review generator | P0 | B02, B08 | none | 60m | Lane B | | `docs/plan/backend/B11-learning-calibration-reviews.md` |
@@ -69,7 +69,7 @@
 | Status | ID | Title | Pri | Needs | Contract | Est | Lane | Owner | Chunk file |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [x] | F01a | Vite + React + TypeScript + Tailwind + shadcn/ui shell, role switcher, BST time & mock API client | P0 | S00 | S01 | 75m | Lane D | @rohan | `docs/plan/frontend/F01a-web-foundation-shell.md` |
-| [ ] | F01b | Apply official shadcn GitHub theme (`https://shadcnthemes.com/themes/github`) using semantic tokens | P0 | F01a | none | 30m | Lane D | | `docs/plan/frontend/F01b-shadcn-github-theme.md` |
+| [~] | F01b | Apply official shadcn GitHub theme (`https://shadcnthemes.com/themes/github`) using semantic tokens | P0 | F01a | none | 30m | Lane D | @agent-2 | `docs/plan/frontend/F01b-shadcn-github-theme.md` |
 | [ ] | F02 | Operations Overview (SLI, counterfactuals, 4 paired burn tiers, live SLO edit) & Service Dependency Map | P0 | F01b | B01, B03, B06 | 90m | Lane D | | `docs/plan/frontend/F02-overview-and-service-map.md` |
 | [ ] | F03 | Incident Detail (attribution diff, 4 change sources, clickable PromQL/LogQL/TraceQL evidence, override/NEEDS_REVIEW) | P0 | F01b | B08, B09 | 75m | Lane D | | `docs/plan/frontend/F03-incident-detail-evidence.md` |
 | [ ] | F04 | Plans & Approvals (ordered ladder, safety gates, Git PR/CI/sync Saga, idempotent action execution & refusal alerts) | P0 | F01b | B04, B10 | 75m | Lane D | | `docs/plan/frontend/F04-plans-approvals-verification.md` |
