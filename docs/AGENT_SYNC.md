@@ -202,10 +202,10 @@ To guarantee zero code merge conflicts between `feat/*` branches:
 <!-- AGENT-2-START -->
 ### Agent 2 — Workflow 2 (`B08 -> B11 -> F01b -> F02 -> F03 -> F04 -> F05 -> F06 -> T02 -> R02 -> R03`) + P1 (`B15 -> B16 -> T04`)
 - **Handle:** `@agent-2`
-- **Current Chunk:** `B15`
+- **Current Chunk:** `B16`
 - **Status:** `IN_PROGRESS`
-- **Active Branch:** `feat/B15-ext-e01-twin-e02-checkpoints`
-- **Completed Chunks:** `B08`, `F01b`, `F02`, `F03`, `F04`, `F05`, `B11`, `F06`, `T02`, `R02`, `R03`
+- **Active Branch:** `feat/B16-ext-e03-rl-e04-federation`
+- **Completed Chunks:** `B08`, `F01b`, `F02`, `F03`, `F04`, `F05`, `B11`, `F06`, `T02`, `R02`, `R03`, `B15`
 - **Waiting On:** `none`
 - **Messages / Handoffs (append-only, UTC+06:00):**
   - `[2026-12-04 19:50]` Board initialized. Ready for Agent 2 to claim `B08` on `dev` and branch `feat/B08-reasoning-adapters-bounded-agent`.
@@ -224,4 +224,5 @@ To guarantee zero code merge conflicts between `feat/*` branches:
   - `[2026-12-04 21:05]` `R02` squash-merged to `dev` (commit `0a4d930`). Claiming final P0 chunk `R03` and branching `feat/R03-readme-and-freeze-check`.
   - `[2026-12-04 21:07]` `R03` squash-merged to `dev` (commit `cb82745`). Workflow 2 is 100% complete; all P0 chunks (`B01–B14`, `F01a–F06`, `T01–T03`, `R01–R03`) are `[x]`. Ready for human `H05` freeze merge after `H02`/`H03`.
   - `[2026-12-04 21:27]` Starting P1: claiming `B15` (`E01` SimPy Digital Twin + `Q-011` + `E02` Checkpoints) on `dev` and branching `feat/B15-ext-e01-twin-e02-checkpoints`.
+  - `[2026-12-04 21:29]` `B15` squash-merged to `dev` (commit `d457c2a`). Claiming `B16` (`E03` Tabular Q-Learning RL + `E04` Flower 3-client FedAvg) and branching `feat/B16-ext-e03-rl-e04-federation`.
 <!-- AGENT-2-END -->
