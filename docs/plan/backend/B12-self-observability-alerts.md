@@ -24,10 +24,10 @@ Instrument the platform itself with OpenTelemetry traces (per stage, tool call, 
 - `GET /alerts` returns `{ platform_slo, dead_mans_switch, degraded_modes, alerts: [{ id, name, state: "firing"|"cleared", condition, window, recovery, fired_at, cleared_at, evidence }] }`.
 
 ## Tasks
-- [ ] Implement `app/adapters/telemetry/self_observability.py` emitting OTel spans for each of the 8 stages, tool calls, and LLM calls, plus structured JSON logs with `trace_id`/`incident_id`.
-- [ ] Implement platform own SLO tracker and dead-man's switch (detects stale worker/collector heartbeat).
-- [ ] Implement the 3 mandatory R13 alerts (`burn_threshold`, `worker_stall_queue_age`, `self_heal_conflict`) with explicit condition, window, recovery rule, and recorded firing/clearing transitions.
-- [ ] Implement `app/api/routes/observability.py` (`GET /metrics`, `GET /alerts`) and write `tests/integration/test_self_observability.py`.
+- [x] Implement `app/adapters/telemetry/self_observability.py` emitting OTel spans for each of the 8 stages, tool calls, and LLM calls, plus structured JSON logs with `trace_id`/`incident_id`.
+- [x] Implement platform own SLO tracker and dead-man's switch (detects stale worker/collector heartbeat).
+- [x] Implement the 3 mandatory R13 alerts (`burn_threshold`, `worker_stall_queue_age`, `self_heal_conflict`) with explicit condition, window, recovery rule, and recorded firing/clearing transitions.
+- [x] Implement `app/api/routes/observability.py` (`GET /metrics`, `GET /alerts`) and write `tests/integration/test_self_observability.py`.
 
 ## Done when
 - `uv run pytest tests/architecture tests/integration/test_self_observability.py` passes `100%`
