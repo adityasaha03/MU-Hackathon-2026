@@ -7,7 +7,7 @@ import hashlib
 import json
 import os
 import time
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Sequence
 from typing import Any
 
 from app.adapters.reasoning.rules_adapter import RulesReasoningAdapter
@@ -18,6 +18,7 @@ from app.core.policies.guardrails import validate_model_output
 from app.core.ports.reasoning import ReasoningPort, ReasoningProposal
 
 GeminiCallFn = Callable[[str], Awaitable[tuple[str, int]]]
+GeminiKeyedCallFn = Callable[[str, str], Awaitable[tuple[str, int]]]
 
 _SYSTEM_PROMPT = (
     "You are an SRE root-cause attribution assistant. Output ONLY valid JSON matching: "
@@ -40,14 +41,28 @@ class GeminiReasoningAdapter(ReasoningPort):
         self,
         *,
         api_key: str | None = None,
+        api_keys: Sequence[str] | None = None,
         model_name: str = "gemini-2.5-flash",
         timeout_seconds: float = 15.0,
         circuit_breaker_failures: int = 3,
         circuit_breaker_reset_seconds: float = 60.0,
         fallback: ReasoningPort | None = None,
         call_fn: GeminiCallFn | None = None,
+        keyed_call_fn: GeminiKeyedCallFn | None = None,
     ) -> None:
-        self._api_key = api_key if api_key is not None else os.environ.get("GEMINI_API_KEY", "")
+        raw_keys: list[str] = []
+        if api_keys is not None:
+            raw_keys.extend(k.strip() for k in api_keys if k and k.strip())
+        primary = api_key if api_key is not None else os.environ.get("GEMINI_API_KEY", "")
+        if primary:
+            raw_keys.extend(k.strip() for k in primary.split(",") if k.strip())
+        if api_keys is None and api_key is None:
+            extra = os.environ.get("GEMINI_API_KEYS", "")
+            if extra:
+                raw_keys.extend(k.strip() for k in extra.split(",") if k.strip())
+        self._api_keys: tuple[str, ...] = tuple(dict.fromkeys(raw_keys))
+        self._active_key_index = 0
+        self._api_key = self._api_keys[0] if self._api_keys else ""
         self.model_version = model_name
         self._timeout_seconds = timeout_seconds
         self._cb_threshold = circuit_breaker_failures
@@ -56,6 +71,7 @@ class GeminiReasoningAdapter(ReasoningPort):
         self._cb_opened_at: float | None = None
         self._fallback = fallback or RulesReasoningAdapter()
         self._call_fn = call_fn
+        self._keyed_call_fn = keyed_call_fn
 
     def _is_circuit_open(self) -> bool:
         if self._consecutive_failures < self._cb_threshold:
@@ -73,12 +89,12 @@ class GeminiReasoningAdapter(ReasoningPort):
         if self._consecutive_failures >= self._cb_threshold and self._cb_opened_at is None:
             self._cb_opened_at = time.monotonic()
 
-    async def _default_call_gemini(self, prompt: str) -> tuple[str, int]:
+    async def _default_call_gemini_with_key(self, prompt: str, key: str) -> tuple[str, int]:
         from google import genai
         from google.genai import types
 
         def _invoke() -> tuple[str, int]:
-            client = genai.Client(api_key=self._api_key)
+            client = genai.Client(api_key=key)
             resp = client.models.generate_content(
                 model=self.model_version,
                 contents=prompt,
@@ -93,6 +109,31 @@ class GeminiReasoningAdapter(ReasoningPort):
             return text, tokens
 
         return await asyncio.to_thread(_invoke)
+
+    async def _invoke_with_key_fallback(self, prompt: str) -> tuple[str, int]:
+        if self._call_fn is not None and self._keyed_call_fn is None:
+            return await asyncio.wait_for(
+                self._call_fn(prompt), timeout=self._timeout_seconds
+            )
+        keys = self._api_keys or (self._api_key,)
+        caller = self._keyed_call_fn or self._default_call_gemini_with_key
+        last_exc: Exception | None = None
+        start_idx = self._active_key_index
+        total = len(keys)
+        for offset in range(total):
+            idx = (start_idx + offset) % total
+            key = keys[idx]
+            try:
+                result = await asyncio.wait_for(
+                    caller(prompt, key), timeout=self._timeout_seconds
+                )
+                self._active_key_index = idx
+                return result
+            except Exception as exc:
+                last_exc = exc
+                self._active_key_index = (idx + 1) % total
+        assert last_exc is not None
+        raise last_exc
 
     async def _fallback_proposal(
         self,
@@ -155,19 +196,16 @@ class GeminiReasoningAdapter(ReasoningPort):
             return await self._fallback_proposal(
                 context, allowed_tools, remaining_budget, "gemini_circuit_open"
             )
-        if not self._api_key and self._call_fn is None:
+        if not self._api_keys and self._call_fn is None and self._keyed_call_fn is None:
             return await self._fallback_proposal(
                 context, allowed_tools, remaining_budget, "gemini_api_key_missing"
             )
 
         prompt = json.dumps(sanitized.data, sort_keys=True, default=str)
         digest = _digest(sanitized.data)
-        caller = self._call_fn or self._default_call_gemini
 
         try:
-            raw_json, tokens_used = await asyncio.wait_for(
-                caller(prompt), timeout=self._timeout_seconds
-            )
+            raw_json, tokens_used = await self._invoke_with_key_fallback(prompt)
             self._consecutive_failures = 0
             self._cb_opened_at = None
         except Exception as exc:

@@ -146,6 +146,42 @@ def test_gemini_adapter_circuit_breaker_and_output_guardrail() -> None:
     assert "OUTPUT_REJECTED" in rejected.trajectory_steps[0].tool_result_summary
 
 
+def test_gemini_adapter_rotates_keys_on_rate_limit() -> None:
+    """When key-1 hits a rate limit, GeminiReasoningAdapter rotates to key-2 automatically."""
+    tried_keys: list[str] = []
+
+    async def keyed_call(_prompt: str, key: str) -> tuple[str, int]:
+        tried_keys.append(key)
+        if key == "key-1":
+            raise RuntimeError("429 RESOURCE_EXHAUSTED")
+        return json.dumps(
+            {
+                "object_kind": "DestinationRule",
+                "object_name": "ledger-service",
+                "field": "trafficPolicy.connectionPool.tcp.maxConnections",
+                "previous_value": "200",
+                "current_value": "20",
+                "change_event": "a41f9c2",
+                "evidence_ids": ["MET-A4", "LOG-A1", "SPN-A3"],
+                "ruled_out": ["pod crash ruled out"],
+                "needs_review": False,
+                "missing_evidence": [],
+                "narrative": "Recovered via fallback key.",
+            }
+        ), 90
+
+    adapter = GeminiReasoningAdapter(
+        api_keys=("key-1", "key-2", "key-3"),
+        keyed_call_fn=keyed_call,
+    )
+    res = asyncio.run(adapter.step(_BASE_CONTEXT, ("propose_attribution",), {"steps": 5}))
+    assert tried_keys == ["key-1", "key-2"]
+    assert res.degraded is False
+    assert res.needs_review is False
+    assert res.attribution is not None
+    assert res.attribution.object_name == "ledger-service"
+
+
 def test_fault_adapter_rejects_f1_through_f4_from_llm_faults_json() -> None:
     """FaultReasoningAdapter rejects malformed JSON, invented IDs, bad tools, and L3 bypass."""
     adapter = FaultReasoningAdapter()

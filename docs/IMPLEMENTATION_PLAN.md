@@ -29,7 +29,7 @@
 | Status | ID | Title | Pri | Needs | Contract | Est | Lane | Owner | Chunk file |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [x] | H01 | Review and approve `docs/DB_SCHEMA.md` (unblocks Publish B & DB chunks) | P0 | none | none | By T-17.5h | HUMAN | @aditya | `docs/DB_SCHEMA.md` |
-| [ ] | H02 | Confirm `.env` `GEMINI_API_KEY`, install Docker on demo workstation, distribute keys out-of-band | P0 | none | none | By T-16.5h | HUMAN | @human | `docs/OPEN_QUESTIONS.md` |
+| [x] | H02 | Confirm `.env` `GEMINI_API_KEY`, install Docker on demo workstation, distribute keys out-of-band | P0 | none | none | By T-16.5h | HUMAN | @human | `docs/OPEN_QUESTIONS.md` |
 | [ ] | H03 | Confirm GitHub branch protection (`main` protected, `dev` integration) & organizer Q-010 answers | P0 | none | none | By T-14h | HUMAN | @human | `docs/OPEN_QUESTIONS.md` |
 | [ ] | H04 | Provide throwaway Telegram bot token & demo chat alias (optional P2, no code) | P2 | none | none | By T-6h | HUMAN | @human | `docs/OPEN_QUESTIONS.md` |
 | [ ] | H05 | Final `dev -> main` merge at freeze, record frozen commit hash for judges, live demo | P0 | R03 | none | By T-1h | HUMAN | @human | — |
