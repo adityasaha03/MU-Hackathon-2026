@@ -8,6 +8,8 @@ from dataclasses import asdict
 from datetime import UTC, datetime
 from typing import Annotated, Any
 
+from fastapi import APIRouter, Depends, HTTPException
+
 from app.core.domain.enums import AutonomyLevel, DecisionState, IncidentStatus, Severity
 from app.core.domain.models import Incident, OperatorCorrection, VerificationRecord
 from app.core.events.types import DomainEvent
@@ -17,7 +19,6 @@ from app.core.stages.learning import (
     build_post_incident_review,
     compute_calibration,
 )
-from fastapi import APIRouter, Depends, HTTPException
 
 router = APIRouter(tags=["learning"])
 
