@@ -22,9 +22,9 @@ Apply the official `https://shadcnthemes.com/themes/github` light and dark seman
 - Exposes CSS custom properties (`--background`, `--foreground`, `--card`, `--primary`, `--secondary`, `--muted`, `--accent`, `--destructive`, `--border`, `--ring`, `--chart-1..5`) matching `https://shadcnthemes.com/themes/github` and a light/dark theme toggle hook `useTheme()`.
 
 ## Tasks
-- [ ] Fetch/inspect the exact token values from `https://shadcnthemes.com/themes/github` and write them into `web/src/index.css` (both `:root` and `.dark`).
-- [ ] Configure `web/components.json` (`cssVariables: true`) and implement `web/src/app/theme-provider.tsx`.
-- [ ] Audit `web/src/` to confirm zero hard-coded hex/RGB colors exist outside `web/src/index.css`.
+- [x] Fetch/inspect the exact token values from `https://shadcnthemes.com/themes/github` and write them into `web/src/index.css` (both `:root` and `.dark`).
+- [x] Configure `web/components.json` (`cssVariables: true`) and implement `web/src/app/theme-provider.tsx`.
+- [x] Audit `web/src/` to confirm zero hard-coded hex/RGB colors exist outside `web/src/index.css`.
 
 ## Done when
 - `pnpm --dir web exec tsc --noEmit` exits `0`
