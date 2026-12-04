@@ -415,3 +415,63 @@ export interface CloseIncidentResponseDto {
   status: "RESOLVED";
   event_id: string;
 }
+
+export interface AgentControlRequestDto {
+  incident_id?: string;
+  command: "set_autonomy" | "kill_switch" | "take_over" | "resume";
+  autonomy_level?: AutonomyLevel;
+  actor: string;
+  rationale: string;
+}
+
+export interface AgentControlResponseDto {
+  incident_id: string | null;
+  autonomy_level: AutonomyLevel;
+  kill_switch_active: boolean;
+  command: string;
+  event_id: string;
+}
+
+export interface SelfAlertDto {
+  id: string;
+  alert_name: string;
+  state: "FIRING" | "CLEARED";
+  condition_detail: string;
+  fired_at: string;
+  cleared_at: string | null;
+}
+
+export interface AlertsResponseDto {
+  platform_slo_healthy: boolean;
+  dead_mans_switch_ok: boolean;
+  degraded_flags: string[];
+  alerts: SelfAlertDto[];
+}
+
+export interface CalibrationMetricDto {
+  name: string;
+  numerator: number;
+  denominator: number;
+  value: string;
+}
+
+export interface CalibrationResponseDto {
+  metrics: CalibrationMetricDto[];
+  corrections: Array<{
+    id: string;
+    incident_id: string;
+    service_id: string;
+    failure_mechanism: string;
+    rationale: string;
+    actor: string;
+    created_at: string;
+  }>;
+}
+
+export interface PostIncidentReviewDto {
+  incident_id: string;
+  summary: string;
+  timeline_count: number;
+  generated_at: string;
+  markdown: string;
+}

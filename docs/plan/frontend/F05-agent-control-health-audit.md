@@ -24,10 +24,10 @@ Implement the Agent Control (`L0–L3` autonomy, global `L0` kill switch, trajec
 - Consumes `POST /agent/control`, `GET /alerts`, `GET /learning/calibration`, `POST /incidents/{id}/post-incident-review`, and `GET /history/{entity_id}`.
 
 ## Tasks
-- [ ] Implement `AgentControlPage.tsx` with `L0–L3` selector, prominent Kill Switch (`command="kill_switch"`), take-over/resume controls, and step-by-step trajectory inspector (`input_digest`, `reasoning_summary`, `tool`, `args`, `guard_decisions`, `tokens`, `duration_ms`).
-- [ ] Implement `PlatformHealthPage.tsx` displaying platform own SLO, dead-man's switch status, all 3 R13 alerts (`burn_threshold`, `worker_stall_queue_age`, `self_heal_conflict`) with firing/clearing timestamps, and active degraded-mode flags.
-- [ ] Implement `LearningAuditPage.tsx` showing calibration metrics with explicit `num / den` denominators, stored operator corrections, PIR generation trigger/viewer, and client-side JSONL download of `history_events`.
-- [ ] Wire routes in `web/src/app/App.tsx` and write `web/tests/control-health-audit.test.tsx`.
+- [x] Implement `AgentControlPage.tsx` with `L0–L3` selector, prominent Kill Switch (`command="kill_switch"`), take-over/resume controls, and step-by-step trajectory inspector (`input_digest`, `reasoning_summary`, `tool`, `args`, `guard_decisions`, `tokens`, `duration_ms`).
+- [x] Implement `PlatformHealthPage.tsx` displaying platform own SLO, dead-man's switch status, all 3 R13 alerts (`burn_threshold`, `worker_stall_queue_age`, `self_heal_conflict`) with firing/clearing timestamps, and active degraded-mode flags.
+- [x] Implement `LearningAuditPage.tsx` showing calibration metrics with explicit `num / den` denominators, stored operator corrections, PIR generation trigger/viewer, and client-side JSONL download of `history_events`.
+- [x] Wire routes in `web/src/app/App.tsx` and write `web/tests/control-health-audit.test.tsx`.
 
 ## Done when
 - `pnpm --dir web exec tsc --noEmit`, `pnpm --dir web lint`, `pnpm --dir web test`, and `pnpm --dir web build` exit `0`

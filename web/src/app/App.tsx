@@ -1,10 +1,13 @@
 import { Route, Routes } from "react-router-dom";
 import { AppShell } from "./AppShell";
+import { AgentControlPage } from "@/features/agent-control/AgentControlPage";
 import { IncidentDetailPage } from "@/features/incidents/IncidentDetailPage";
 import { IncidentsListPage } from "@/features/incidents/IncidentsListPage";
+import { LearningAuditPage } from "@/features/learning-audit/LearningAuditPage";
 import { OverviewPage } from "@/features/overview/OverviewPage";
 import { PlaceholderPage } from "@/features/overview/PlaceholderPage";
 import { PlansApprovalsPage } from "@/features/plans/PlansApprovalsPage";
+import { PlatformHealthPage } from "@/features/platform-health/PlatformHealthPage";
 import { ServiceMapPage } from "@/features/service-map/ServiceMapPage";
 import { VerificationPage } from "@/features/verification/VerificationPage";
 
@@ -19,15 +22,8 @@ export function App() {
         <Route path="/incidents" element={<IncidentsListPage />} />
         <Route path="/incidents/:id" element={<IncidentDetailPage />} />
         <Route path="/plans" element={<PlansApprovalsPage />} />
-        <Route
-          path="/agent"
-          element={
-            <PlaceholderPage
-              title="Agent Control"
-              description="L0-L3 autonomy controls, kill switch, and step-by-step trajectory replay."
-            />
-          }
-        />
+        <Route path="/agent" element={<AgentControlPage />} />
+        <Route path="/agent-control" element={<AgentControlPage />} />
         <Route path="/verification" element={<VerificationPage />} />
         <Route
           path="/scenario-lab"
@@ -38,24 +34,9 @@ export function App() {
             />
           }
         />
-        <Route
-          path="/health"
-          element={
-            <PlaceholderPage
-              title="Platform Health"
-              description="Self-observability SLO, dead-man's switch, and 3 mandatory alerts."
-            />
-          }
-        />
-        <Route
-          path="/learning-audit"
-          element={
-            <PlaceholderPage
-              title="Learning & Audit"
-              description="Calibration metrics, operator corrections, PIR, and JSONL audit export."
-            />
-          }
-        />
+        <Route path="/health" element={<PlatformHealthPage />} />
+        <Route path="/platform-health" element={<PlatformHealthPage />} />
+        <Route path="/learning-audit" element={<LearningAuditPage />} />
         <Route
           path="/notifications"
           element={

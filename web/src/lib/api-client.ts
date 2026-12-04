@@ -1,6 +1,10 @@
 import type {
+  AgentControlRequestDto,
+  AgentControlResponseDto,
+  AlertsResponseDto,
   ApiErrorBody,
   AuthSwitchRoleResponseDto,
+  CalibrationResponseDto,
   CloseIncidentRequestDto,
   CloseIncidentResponseDto,
   CreatePlanRequestDto,
@@ -14,6 +18,7 @@ import type {
   ObservationsDto,
   ObservationsQueryParams,
   PatchIncidentRequestDto,
+  PostIncidentReviewDto,
   RevisionsQueryParams,
   Role,
   ServiceDto,
@@ -329,6 +334,100 @@ export const apiClient = {
         method: "POST",
         body: JSON.stringify(payload),
       },
+    );
+  },
+
+  async agentControl(payload: AgentControlRequestDto): Promise<AgentControlResponseDto> {
+    if (USE_MOCKS) {
+      const isKill = payload.command === "kill_switch";
+      return {
+        incident_id: payload.incident_id ?? null,
+        autonomy_level: isKill ? "L0" : (payload.autonomy_level ?? "L1"),
+        kill_switch_active: isKill,
+        command: payload.command,
+        event_id: "EVT-MOCK-CTRL",
+      };
+    }
+    return requestJson<AgentControlResponseDto>("/agent/control", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  async getAlerts(): Promise<AlertsResponseDto> {
+    if (USE_MOCKS) {
+      return {
+        platform_slo_healthy: true,
+        dead_mans_switch_ok: true,
+        degraded_flags: [],
+        alerts: [
+          {
+            id: "ALT-01",
+            alert_name: "burn_threshold",
+            state: "CLEARED",
+            condition_detail: "Tier 1 1h+5m burn rate < 14.4x",
+            fired_at: "2026-12-02T20:00:00Z",
+            cleared_at: "2026-12-02T20:10:00Z",
+          },
+          {
+            id: "ALT-02",
+            alert_name: "worker_stall_queue_age",
+            state: "CLEARED",
+            condition_detail: "Oldest outbox job age 0s (< 60s)",
+            fired_at: "2026-12-02T19:00:00Z",
+            cleared_at: "2026-12-02T19:02:00Z",
+          },
+          {
+            id: "ALT-03",
+            alert_name: "self_heal_conflict",
+            state: "FIRING",
+            condition_detail: "ArgoCD owns DestinationRule/ledger-service",
+            fired_at: "2026-12-02T20:02:00Z",
+            cleared_at: null,
+          },
+        ],
+      };
+    }
+    return requestJson<AlertsResponseDto>("/alerts");
+  },
+
+  async getLearningCalibration(): Promise<CalibrationResponseDto> {
+    if (USE_MOCKS) {
+      return {
+        metrics: [
+          { name: "attribution_precision", numerator: 8, denominator: 9, value: "0.8889" },
+          { name: "correct_abstention_rate", numerator: 3, denominator: 3, value: "1.0000" },
+          { name: "evidence_path_validity", numerator: 12, denominator: 12, value: "1.0000" },
+        ],
+        corrections: [
+          {
+            id: "COR-001",
+            incident_id: "INC-001",
+            service_id: "ledger-service",
+            failure_mechanism: "connection_pool_overflow",
+            rationale: "Operator confirmed http1MaxPendingRequests over maxConnections",
+            actor: "sre-demo",
+            created_at: "2026-12-02T20:06:00Z",
+          },
+        ],
+      };
+    }
+    return requestJson<CalibrationResponseDto>("/learning/calibration");
+  },
+
+  async generatePostIncidentReview(incidentId: string): Promise<PostIncidentReviewDto> {
+    if (USE_MOCKS) {
+      return {
+        incident_id: incidentId,
+        summary: `Post-Incident Review for ${incidentId}`,
+        timeline_count: 4,
+        generated_at: "2026-12-02T20:15:00Z",
+        markdown: `# PIR: ${incidentId}\n- Root cause: DestinationRule/ledger-service\n- Verified recovery.`,
+      };
+    }
+    return requestJson<PostIncidentReviewDto>(
+      `/incidents/${encodeURIComponent(incidentId)}/post-incident-review`,
+      { method: "POST" },
     );
   },
 };
