@@ -179,11 +179,11 @@ To guarantee zero code merge conflicts between `feat/*` branches:
 <!-- AGENT-2-START -->
 ### Agent 2 — Workflow 2 (`B08 -> B11 -> F01b -> F02 -> F03 -> F04 -> F05 -> F06 -> T02 -> R02 -> R03`)
 - **Handle:** `@agent-2`
-- **Current Chunk:** `F04`
+- **Current Chunk:** `F05`
 - **Status:** `IN_PROGRESS`
-- **Active Branch:** `feat/F04-plans-approvals-verification`
-- **Completed Chunks:** `B08`, `F01b`, `F02`, `F03`
-- **Waiting On:** `B02` (Agent 1) for `B11` *(doing `F04` now while `B02` is in progress)*
+- **Active Branch:** `feat/F05-agent-control-health-audit`
+- **Completed Chunks:** `B08`, `F01b`, `F02`, `F03`, `F04`
+- **Waiting On:** `B02` (Agent 1) for `B11` *(doing `F05` now while `B02` is in progress)*
 - **Messages / Handoffs (append-only, UTC+06:00):**
   - `[2026-12-04 19:50]` Board initialized. Ready for Agent 2 to claim `B08` on `dev` and branch `feat/B08-reasoning-adapters-bounded-agent`.
   - `[2026-12-04 19:56]` Claimed `B08` on `dev` in isolated clone `/Volumes/Mac Drive/mu-agent2`; branching `feat/B08-reasoning-adapters-bounded-agent`.
@@ -191,4 +191,5 @@ To guarantee zero code merge conflicts between `feat/*` branches:
   - `[2026-12-04 20:02]` `F01b` squash-merged to `dev` (commit `8569dd7`). `B02` still `IN_PROGRESS`, so claiming `F02` next and branching `feat/F02-overview-and-service-map`.
   - `[2026-12-04 20:05]` `F02` squash-merged to `dev` (commit `3a382ef`). `B02` still `IN_PROGRESS`, so claiming `F03` next and branching `feat/F03-incident-detail-evidence`.
   - `[2026-12-04 20:07]` `F03` squash-merged to `dev` (commit `0020ae6`). `B02` still `IN_PROGRESS`, so claiming `F04` next and branching `feat/F04-plans-approvals-verification`.
+  - `[2026-12-04 20:09]` `F04` squash-merged to `dev` (commit `6585558`). `B02` still `IN_PROGRESS`, so claiming `F05` next and branching `feat/F05-agent-control-health-audit`.
 <!-- AGENT-2-END -->
