@@ -157,9 +157,9 @@ To guarantee zero code merge conflicts between `feat/*` branches:
 <!-- AGENT-1-START -->
 ### Agent 1 — Workflow 1 (`B02 -> B06 -> B09 -> B10 -> B12 -> B14 -> T03 -> R01`)
 - **Handle:** `@agent-1`
-- **Current Chunk:** `B14` *(next up — unblocks Gate 3 / Agent 2 `F06`)*
-- **Status:** `READY`
-- **Active Branch:** `dev`
+- **Current Chunk:** `B14`
+- **Status:** `IN_PROGRESS`
+- **Active Branch:** `feat/B14-composition-root-replay-control`
 - **Completed Chunks:** `B02`, `B06`, `B09`, `B10`, `B12`
 - **Waiting On:** `none`
 - **Messages / Handoffs (append-only, UTC+06:00):**
@@ -174,6 +174,7 @@ To guarantee zero code merge conflicts between `feat/*` branches:
   - `[2026-12-04 20:33]` `B10` squash-merged to `dev` (commit `2955f23`). Standalone `DurableWorker` (`python -m app.worker`), `plans/approvals/actions/verification/closure` routes, and all 14 §11 mandated endpoints green (`0` skipped in `test_mandated_api.py`). Proceeding to `B12` next.
   - `[2026-12-04 20:34]` Claimed `B12` on `dev`, branching `feat/B12-self-observability-alerts`.
   - `[2026-12-04 20:39]` `B12` squash-merged to `dev` (commit `004c81e`). R13 self-observability, platform SLO, dead-man's switch, 3 alerts, `/metrics`, `/alerts` green. Proceeding to `B14` next (will unblock Gate 3 / `F06`).
+  - `[2026-12-04 20:41]` Claimed `B14` on `dev`, branching `feat/B14-composition-root-replay-control`.
 <!-- AGENT-1-END -->
 
 ---
