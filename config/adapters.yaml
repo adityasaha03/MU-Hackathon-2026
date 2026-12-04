@@ -1,0 +1,24 @@
+# Adapter Selection Configuration (Hexagonal Composition Root — app/bootstrap/)
+# Enables config-only live adapter swapping without touching app/core/.
+
+adapters:
+  telemetry:
+    mode: "${TELEMETRY_ADAPTER:-fixture}" # fixture | live
+    prometheus_url: "${PROMETHEUS_URL:-http://localhost:9090}"
+    loki_url: "${LOKI_URL:-http://localhost:3100}"
+    tempo_url: "${TEMPO_URL:-http://localhost:3200}"
+    otlp_endpoint: "${OTEL_EXPORTER_OTLP_ENDPOINT:-http://localhost:4317}"
+
+  reasoning:
+    mode: "${REASONING_ADAPTER:-rules}" # gemini | rules | fault
+    gemini_model: "gemini-2.5-flash"
+    timeout_seconds: 15
+    circuit_breaker_failures: 3
+    circuit_breaker_reset_seconds: 60
+
+  remediation:
+    mode: "${REMEDIATION_ADAPTER:-sim}" # sim | git
+    git_sandbox_url: "${GIT_SANDBOX_URL:-http://localhost:8090}"
+
+  storage:
+    postgres_url: "${POSTGRES_URL:-postgresql+psycopg://chabagan:chabagan_dev_only@localhost:5432/cha_bagan_dev}"

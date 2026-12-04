@@ -1,0 +1,55 @@
+# Default SLI / SLO Configuration (R1, R8)
+# Runtime overrides per service are persisted in PostgreSQL and recomputed without re-ingestion.
+
+default:
+  service: "payments-api"
+  objective: 0.999
+  window_days: 30
+  budgeting_strategy: "occurrences" # occurrences | timeslices
+  low_traffic_guard:
+    enabled: true
+    min_eligible_requests: 100
+  burn_rate_tiers:
+    - tier: 1
+      name: "critical_page"
+      long_window_minutes: 60
+      short_window_minutes: 5
+      burn_rate_threshold: 14.4
+      severity_hint: "SEV-1"
+    - tier: 2
+      name: "high_page"
+      long_window_minutes: 360
+      short_window_minutes: 30
+      burn_rate_threshold: 6.0
+      severity_hint: "SEV-1"
+    - tier: 3
+      name: "slow_burn_ticket"
+      long_window_minutes: 1440
+      short_window_minutes: 120
+      burn_rate_threshold: 3.0
+      severity_hint: "SEV-2"
+    - tier: 4
+      name: "exhaustion_warning"
+      long_window_minutes: 4320
+      short_window_minutes: 360
+      burn_rate_threshold: 1.0
+      severity_hint: "SEV-3"
+  exclusions:
+    - id: "exclude_canary_rollout"
+      description: "Exclude active canary route traffic from edge SLO denominator"
+      field: "rollout"
+      operator: "eq"
+      value: "canary"
+      enabled: true
+    - id: "exclude_local_rate_limiter"
+      description: "Exclude mesh local rate-limiter 429 rejections"
+      field: "response_flags"
+      operator: "contains"
+      value: "RL"
+      enabled: true
+    - id: "exclude_retried_attempts"
+      description: "Exclude internal retried failed attempts to avoid double-counting"
+      field: "is_retry_attempt"
+      operator: "eq"
+      value: true
+      enabled: true

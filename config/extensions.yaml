@@ -1,0 +1,23 @@
+# Feature Flags for P1 Extensions (E01-E05) & P2 Notifications
+# All P1/P2 flags default to false until individually verified (X01-X07, TG01-TG12).
+# Mandatory P0 core (A-R) must pass with all extension flags false.
+
+extensions:
+  twin:
+    enabled: false # E01 SimPy Digital Twin
+  checkpoints:
+    enabled: false # E02 Checkpoint-Based Rollback & Progressive Remediation
+  learning:
+    enabled: false # E03 Tabular Q-Learning RL
+  federation:
+    enabled: false # E04 Flower Federated Learning
+  ledger:
+    enabled: false # E05-C/D Besu QBFT AuditAnchor, ApprovalReceipt, ModelRegistry
+
+privacy:
+  sanitize_for_purpose: true # E05-A deterministic DLP / allowlist boundary
+  field_encryption: true # E05-B AES-256-GCM field encryption helper
+
+notifications:
+  inapp: true # P0 in-app transactional outbox notifier
+  telegram: false # P2 optional notify-only Telegram adapter (built last)

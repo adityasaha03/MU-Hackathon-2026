@@ -1,0 +1,71 @@
+# 6 Seeded Demo Roles & Server-Side RBAC Permissions (Q-007, ARCHITECTURE.md §5)
+
+roles:
+  sre:
+    actor_id: "sre-demo"
+    display_name: "SRE On-Call"
+    permissions:
+      - "read:operational"
+      - "replay:scenarios"
+      - "incident:confirm_attribution"
+      - "incident:decline_attribution"
+      - "incident:change_severity"
+      - "incident:propose_plan"
+      - "action:execute_l3_safe"
+      - "agent:lower_autonomy"
+      - "agent:kill_switch"
+      - "agent:takeover"
+      - "incident:verify"
+      - "incident:close"
+
+  platform_engineer:
+    actor_id: "platform-demo"
+    display_name: "Platform Engineer"
+    permissions:
+      - "read:operational"
+      - "slo:write"
+      - "plan:approve"
+      - "plan:edit"
+      - "plan:reject"
+      - "action:execute_approved"
+      - "agent:set_autonomy"
+      - "agent:kill_switch"
+      - "incident:verify"
+      - "incident:close"
+
+  service_owner:
+    actor_id: "service-owner-demo"
+    display_name: "Service Owner"
+    permissions:
+      - "read:operational"
+      - "incident:confirm_attribution"
+      - "incident:correct_attribution"
+      - "incident:decline_attribution"
+      - "incident:supply_review"
+      - "plan:edit_owned"
+      - "plan:reject_owned"
+
+  engineering_manager:
+    actor_id: "manager-demo"
+    display_name: "Engineering Manager"
+    permissions:
+      - "read:operational"
+      - "read:calibration"
+      - "review:generate_pir"
+      - "plan:approve_budget_escalation"
+
+  viewer:
+    actor_id: "viewer-demo"
+    display_name: "Read-Only Viewer"
+    permissions:
+      - "read:operational"
+
+  security_reviewer:
+    actor_id: "security-demo"
+    display_name: "Security Reviewer"
+    permissions:
+      - "read:operational"
+      - "read:security_events"
+      - "read:redacted_audit"
+      - "ledger:verify"
+      - "notifications:test"

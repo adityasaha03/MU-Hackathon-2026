@@ -1,0 +1,32 @@
+# Safety Chain, Recovery Ladder & Agent Budget Policies (R4, R15, R16)
+
+safety_chain:
+  human_recency_window_minutes: 30
+  emergency_commit_pattern: "^EMERGENCY-"
+  max_auto_blast_radius_services: 1
+  default_autonomy_level: "L1" # L0 (observe) | L1 (propose) | L2 (approve-gated) | L3 (bounded auto)
+  verification_hold_seconds: 120
+  min_verification_coverage: 0.95
+
+recovery_ladder:
+  - "retry_with_backoff"
+  - "refresh"
+  - "circuit_break"
+  - "fall_back"
+  - "roll_back"
+  - "quarantine"
+  - "escalate"
+
+agent_budgets:
+  max_steps: 12
+  max_tool_calls: 20
+  max_tokens: 8000
+  max_wall_clock_seconds: 120
+  max_actions_per_hour_per_incident: 3
+  loop_detection_repeat_threshold: 3
+
+query_budgets:
+  max_window_hours: 72
+  max_limit: 5000
+  max_concurrency: 4
+  max_queries_per_incident: 30
