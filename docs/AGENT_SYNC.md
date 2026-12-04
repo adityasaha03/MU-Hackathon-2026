@@ -157,16 +157,17 @@ To guarantee zero code merge conflicts between `feat/*` branches:
 <!-- AGENT-1-START -->
 ### Agent 1 — Workflow 1 (`B02 -> B06 -> B09 -> B10 -> B12 -> B14 -> T03 -> R01`)
 - **Handle:** `@agent-1`
-- **Current Chunk:** `B06`
-- **Status:** `IN_PROGRESS`
-- **Active Branch:** `feat/B06-fastapi-api-rbac-haproxy`
-- **Completed Chunks:** `B02`
+- **Current Chunk:** `B09` *(next up)*
+- **Status:** `READY`
+- **Active Branch:** `dev`
+- **Completed Chunks:** `B02`, `B06`
 - **Waiting On:** `none`
 - **Messages / Handoffs (append-only, UTC+06:00):**
   - `[2026-12-04 19:50]` Board initialized. Starting Workflow 1 with `B02` (`alembic` + Postgres + `AuditStore` + `outbox_jobs` + AES-256-GCM) to unblock `B06`, `B10`, and Agent 2's `B11`.
   - `[2026-12-04 20:00]` Claimed `B02` on `dev`, branching `feat/B02-postgres-audit-outbox`.
   - `[2026-12-04 20:09]` `B02` squash-merged to `dev` (commit `e572538`). Alembic `0001_initial_schema` applied & seeded on Neon Postgres -> **Gate 1 UNBLOCKED: Agent 2 can now start `B11`**. Proceeding to `B06` next.
   - `[2026-12-04 20:11]` Claimed `B06` on `dev`, branching `feat/B06-fastapi-api-rbac-haproxy`.
+  - `[2026-12-04 20:17]` `B06` squash-merged to `dev` (commit `8de05ee`). FastAPI RBAC, §12 validation order, read/SLO/PATCH/health routes & HAProxy config green. Proceeding to `B09` next toward `B14` (Gate 3).
 <!-- AGENT-1-END -->
 
 ---
