@@ -157,14 +157,15 @@ To guarantee zero code merge conflicts between `feat/*` branches:
 <!-- AGENT-1-START -->
 ### Agent 1 — Workflow 1 (`B02 -> B06 -> B09 -> B10 -> B12 -> B14 -> T03 -> R01`)
 - **Handle:** `@agent-1`
-- **Current Chunk:** `B02`
-- **Status:** `IN_PROGRESS`
-- **Active Branch:** `feat/B02-postgres-audit-outbox`
-- **Completed Chunks:** `none`
+- **Current Chunk:** `B06` *(next up)*
+- **Status:** `READY`
+- **Active Branch:** `dev`
+- **Completed Chunks:** `B02`
 - **Waiting On:** `none`
 - **Messages / Handoffs (append-only, UTC+06:00):**
   - `[2026-12-04 19:50]` Board initialized. Starting Workflow 1 with `B02` (`alembic` + Postgres + `AuditStore` + `outbox_jobs` + AES-256-GCM) to unblock `B06`, `B10`, and Agent 2's `B11`.
   - `[2026-12-04 20:00]` Claimed `B02` on `dev`, branching `feat/B02-postgres-audit-outbox`.
+  - `[2026-12-04 20:09]` `B02` squash-merged to `dev` (commit `e572538`). Alembic `0001_initial_schema` applied & seeded on Neon Postgres -> **Gate 1 UNBLOCKED: Agent 2 can now start `B11`**. Proceeding to `B06` next.
 <!-- AGENT-1-END -->
 
 ---
