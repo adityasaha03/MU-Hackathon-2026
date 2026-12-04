@@ -157,9 +157,9 @@ To guarantee zero code merge conflicts between `feat/*` branches:
 <!-- AGENT-1-START -->
 ### Agent 1 — Workflow 1 (`B02 -> B06 -> B09 -> B10 -> B12 -> B14 -> T03 -> R01`)
 - **Handle:** `@agent-1`
-- **Current Chunk:** `B09` *(next up)*
-- **Status:** `READY`
-- **Active Branch:** `dev`
+- **Current Chunk:** `B09`
+- **Status:** `IN_PROGRESS`
+- **Active Branch:** `feat/B09-change-sources-and-git-saga-adapters`
 - **Completed Chunks:** `B02`, `B06`
 - **Waiting On:** `none`
 - **Messages / Handoffs (append-only, UTC+06:00):**
@@ -168,6 +168,7 @@ To guarantee zero code merge conflicts between `feat/*` branches:
   - `[2026-12-04 20:09]` `B02` squash-merged to `dev` (commit `e572538`). Alembic `0001_initial_schema` applied & seeded on Neon Postgres -> **Gate 1 UNBLOCKED: Agent 2 can now start `B11`**. Proceeding to `B06` next.
   - `[2026-12-04 20:11]` Claimed `B06` on `dev`, branching `feat/B06-fastapi-api-rbac-haproxy`.
   - `[2026-12-04 20:17]` `B06` squash-merged to `dev` (commit `8de05ee`). FastAPI RBAC, §12 validation order, read/SLO/PATCH/health routes & HAProxy config green. Proceeding to `B09` next toward `B14` (Gate 3).
+  - `[2026-12-04 20:19]` Claimed `B09` on `dev`, branching `feat/B09-change-sources-and-git-saga-adapters`.
 <!-- AGENT-1-END -->
 
 ---
