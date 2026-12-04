@@ -12,6 +12,7 @@ from app.adapters.storage.postgres import PostgresDatabase
 from app.api.auth import router as auth_router
 from app.api.routes.attribution_revisions import router as attribution_revisions_router
 from app.api.routes.health import router as health_router
+from app.api.routes.lifecycle import router as lifecycle_router
 from app.api.routes.read import router as read_router
 from app.api.validation import register_exception_handlers
 
@@ -58,6 +59,7 @@ def create_app(db: PostgresDatabase | None = None) -> FastAPI:
     application.include_router(auth_router)
     application.include_router(read_router)
     application.include_router(attribution_revisions_router)
+    application.include_router(lifecycle_router)
     return application
 
 

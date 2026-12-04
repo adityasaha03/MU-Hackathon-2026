@@ -24,9 +24,9 @@ Implement the standalone durable Worker process leasing `outbox_jobs` from Postg
 - `POST /incidents/{id}/actions`: returns `202` on first enqueue, `200` with `replayed: true` & `original_outcome` on duplicate `idempotency_key` (even if status already advanced to `VERIFYING`/`RESOLVED`), and `409` + `action_refused` event on safety gate refusal (including PS §12 worked failing body).
 
 ## Tasks
-- [ ] Implement `app/api/routes/lifecycle.py` for `plans` (`201`), `approvals` (`200`, `args_digest` check, reapproval on edit), `actions` (`202` queued / `200` replay / `409` safety refusal recording `action_refused`), `verification` (`200`, Case M metastable storm detection), and `closure` (`200` -> `RESOLVED` / `409 VERIFICATION_REQUIRED` recording refusal).
-- [ ] Implement `app/worker/main.py` polling `outbox_jobs` with `lease_token` fencing, executing `Remediation` Saga steps, reconciling uncertain external completions, and emitting `worker_heartbeat`.
-- [ ] Write `tests/integration/test_worker_and_lifecycle_api.py` covering PS §12 worked failing `POST /incidents/{id}/actions` (`409`), idempotent replay after `RESOLVED` (`200`), Case M verification hold, and `409 VERIFICATION_REQUIRED` on premature closure; unskip all remaining `tests/contract/test_mandated_api.py` tests.
+- [x] Implement `app/api/routes/lifecycle.py` for `plans` (`201`), `approvals` (`200`, `args_digest` check, reapproval on edit), `actions` (`202` queued / `200` replay / `409` safety refusal recording `action_refused`), `verification` (`200`, Case M metastable storm detection), and `closure` (`200` -> `RESOLVED` / `409 VERIFICATION_REQUIRED` recording refusal).
+- [x] Implement `app/worker/main.py` polling `outbox_jobs` with `lease_token` fencing, executing `Remediation` Saga steps, reconciling uncertain external completions, and emitting `worker_heartbeat`.
+- [x] Write `tests/integration/test_worker_and_lifecycle_api.py` covering PS §12 worked failing `POST /incidents/{id}/actions` (`409`), idempotent replay after `RESOLVED` (`200`), Case M verification hold, and `409 VERIFICATION_REQUIRED` on premature closure; unskip all remaining `tests/contract/test_mandated_api.py` tests.
 
 ## Done when
 - `uv run pytest tests/architecture tests/contract/test_mandated_api.py tests/integration/test_worker_and_lifecycle_api.py` passes `100%` (0 skipped in `test_mandated_api.py`)
