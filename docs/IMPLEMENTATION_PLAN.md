@@ -74,14 +74,14 @@
 | [x] | F03 | Incident Detail (attribution diff, 4 change sources, clickable PromQL/LogQL/TraceQL evidence, override/NEEDS_REVIEW) | P0 | F01b | B08, B09 | 75m | Lane D | @agent-2 | `docs/plan/frontend/F03-incident-detail-evidence.md` |
 | [x] | F04 | Plans & Approvals (ordered ladder, safety gates, Git PR/CI/sync Saga, idempotent action execution & refusal alerts) | P0 | F01b | B04, B10 | 75m | Lane D | @agent-2 | `docs/plan/frontend/F04-plans-approvals-verification.md` |
 | [x] | F05 | Agent Control (L0–L3, kill switch, trajectory replay), Platform Health (3 alerts) & Learning/Audit (JSONL export, PIR) | P0 | F01b | B11, B12, B14 | 75m | Lane D | @agent-2 | `docs/plan/frontend/F05-agent-control-health-audit.md` |
-| [~] | F06 | Scenario Lab (`A–R`), live API integration (remove `VITE_USE_MOCKS` default), Notifications & Extension panels | P0 | F02, F03, F04, F05, B14 | none | 90m | Lane D | @agent-2 | `docs/plan/frontend/F06-scenario-lab-live-wiring.md` |
+| [x] | F06 | Scenario Lab (`A–R`), live API integration (remove `VITE_USE_MOCKS` default), Notifications & Extension panels | P0 | F02, F03, F04, F05, B14 | none | 90m | Lane D | @agent-2 | `docs/plan/frontend/F06-scenario-lab-live-wiring.md` |
 
 ## 6. Testing & Release Chunks
 
 | Status | ID | Title | Pri | Needs | Contract | Est | Lane | Owner | Chunk file |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [x] | T01 | Spec test suite (pending markers for unbuilt features): mandated §11–§12 API, validation order & `A–H` fixtures | P0 | S00 | S01, S02 | 75m | Lane B | @rohan | `docs/plan/testing/T01-spec-tests-mandated-api-and-scenarios.md` |
-| [ ] | T02 | Full `A–R` + §17 errata + advanced variants + §19 port-contract & event-replay verification suite | P0 | B14, F06, T01 | none | 90m | Lane A | | `docs/plan/testing/T02-scenarios-a-to-r-and-variants.md` |
+| [~] | T02 | Full `A–R` + §17 errata + advanced variants + §19 port-contract & event-replay verification suite | P0 | B14, F06, T01 | none | 90m | Lane A | @agent-2 | `docs/plan/testing/T02-scenarios-a-to-r-and-variants.md` |
 | [~] | T03 | Mandatory §19 Chaos & HA Failover suite (kill API replica, Worker, OTel Collector, LLM mid-incident) | P0 | B12, B14 | none | 75m | Lane C | @agent-1 | `docs/plan/testing/T03-chaos-and-ha-failover.md` |
 | [ ] | T04 | `X01–X07` P1 extension integration proofs & `TG01–TG12` P2 tests (if B18 built) | P1 | B15, B16, B17, T02 | none | 60m | Lane B | | `docs/plan/testing/T04-extension-integration-suite.md` |
 | [ ] | R01 | 5 ADRs (`docs/adr/`) + C4 Context & Container diagrams (`docs/c4/`) | P0 | B14 | none | 60m | Lane A | | `docs/plan/release/R01-adrs-and-c4-diagrams.md` |
