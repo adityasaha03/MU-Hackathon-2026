@@ -10,8 +10,8 @@ from pathlib import Path
 import pytest
 from app.adapters.fixtures import load_scenario_bundle
 from app.adapters.reasoning import FaultReasoningAdapter, RulesReasoningAdapter
-from app.core.domain.enums import AutonomyLevel, IncidentStatus
-from app.core.domain.models import RequestObservation
+from app.core.domain.enums import AutonomyLevel, ChangeSource, IncidentStatus
+from app.core.domain.models import ConfigRevision, RequestObservation
 from app.core.policies.guardrails import BudgetLimits
 from app.core.stages.agent_loop import AgentLoop
 from app.core.stages.observe_72h import CounterPoint, evaluate_72h_counters
@@ -154,3 +154,148 @@ def test_scenario_p_and_q_and_r_bounded_agent_behavior() -> None:
     )
     assert res_r.escalated is True
     assert res_r.status == IncidentStatus.ESCALATED
+
+
+def _revisions_to_dicts(revisions: tuple[ConfigRevision, ...]) -> list[dict[str, object]]:
+    return [
+        {
+            "revision_id": r.revision_id,
+            "source": r.source.value,
+            "object_kind": r.object_kind,
+            "object_name": r.object_name,
+            "field": r.field_path,
+            "previous_value": r.previous_value,
+            "current_value": r.current_value,
+            "author": r.author,
+            "committed_at": r.committed_at.isoformat(),
+            "effective_sync_at": r.effective_sync_at.isoformat() if r.effective_sync_at else None,
+        }
+        for r in revisions
+    ]
+
+
+def test_scenario_i_two_changes_at_once_attributes_uo_pending_requests() -> None:
+    """Scenario I: OTLP + 72h counters + 4 sources; UO attributes ledger-service."""
+    bundle = load_scenario_bundle(ADVANCED_DIR / "scenario-I.json", "RUN-ADV-I")
+    assert len(bundle.metrics) == 20
+    assert len(bundle.logs) == 4
+    assert len(bundle.traces) == 44
+    assert {r.source for r in bundle.revisions} == {
+        ChangeSource.GIT,
+        ChangeSource.GITOPS,
+        ChangeSource.K8S_AUDIT,
+        ChangeSource.FEATURE_FLAG,
+    }
+
+    uo_flags = [
+        m.labels["response_flags"]
+        for m in bundle.metrics
+        if m.labels.get("response_code") == "503"
+        and m.labels.get("response_flags") == "UO"
+        and m.samples[-1].value > m.samples[0].value
+    ]
+    assert uo_flags == ["UO"]
+
+    rules = RulesReasoningAdapter()
+    proposal = asyncio.run(
+        rules.step(
+            {
+                "service": "ledger-service",
+                "target_service": "ledger-service",
+                "response_flags": uo_flags,
+                "metric_ids": ["MET-I-UO"],
+                "log_ids": ["LOG-I-1"],
+                "span_ids": [bundle.traces[0].span_id],
+                "revisions": _revisions_to_dicts(bundle.revisions),
+            },
+            allowed_tools=("propose_attribution", "request_human_review"),
+            remaining_budget={"steps": 4},
+        )
+    )
+    assert proposal.needs_review is False
+    assert proposal.attribution is not None
+    assert proposal.attribution.object_kind == "DestinationRule"
+    assert proposal.attribution.object_name == "ledger-service"
+    assert proposal.attribution.field == "trafficPolicy.connectionPool.http.http1MaxPendingRequests"
+    assert proposal.attribution.previous_value == "1024"
+    assert proposal.attribution.current_value == "10"
+    assert any("fx-rates-cache" in r for r in proposal.attribution.ruled_out)
+
+
+def test_scenario_j_delayed_effect_attributes_earlier_ledger_change() -> None:
+    """Scenario J: delayed effect attributes ledger-service maxConnections over later deploy."""
+    bundle = load_scenario_bundle(ADVANCED_DIR / "scenario-J.json", "RUN-ADV-J")
+    assert len(bundle.metrics) == 20
+    assert len(bundle.traces) == 48
+    assert len(bundle.revisions) == 6
+
+    rules = RulesReasoningAdapter()
+    proposal = asyncio.run(
+        rules.step(
+            {
+                "service": "ledger-service",
+                "target_service": "ledger-service",
+                "response_flags": ["UC"],
+                "metric_names": ["upstream_cx_overflow"],
+                "metric_ids": ["MET-J-UC"],
+                "log_ids": ["LOG-J-SYNTH"],
+                "span_ids": [bundle.traces[0].span_id],
+                "revisions": _revisions_to_dicts(bundle.revisions),
+            },
+            allowed_tools=("propose_attribution", "request_human_review"),
+            remaining_budget={"steps": 4},
+        )
+    )
+    assert proposal.needs_review is False
+    assert proposal.attribution is not None
+    assert proposal.attribution.object_kind == "DestinationRule"
+    assert proposal.attribution.object_name == "ledger-service"
+    assert proposal.attribution.field == "trafficPolicy.connectionPool.tcp.maxConnections"
+    assert proposal.attribution.previous_value == "200"
+    assert proposal.attribution.current_value == "60"
+    assert any("notification-service" in r for r in proposal.attribution.ruled_out)
+
+
+def test_scenario_k_change_outside_git_detects_non_git_sources() -> None:
+    """Scenario K: genuine upstream 503 with non-Git feature_flag and k8s_audit changes."""
+    bundle = load_scenario_bundle(ADVANCED_DIR / "scenario-K.json", "RUN-ADV-K")
+    assert len(bundle.metrics) == 20
+    assert len(bundle.logs) == 4
+    assert len(bundle.traces) == 48
+
+    non_git_ledger = [
+        r
+        for r in bundle.revisions
+        if r.source in {ChangeSource.FEATURE_FLAG, ChangeSource.K8S_AUDIT}
+        and "ledger" in r.object_name
+    ]
+    assert len(non_git_ledger) == 2
+    assert any(
+        r.source == ChangeSource.FEATURE_FLAG and r.field_path == "ledger.strict-idempotency"
+        for r in non_git_ledger
+    )
+    assert any(
+        r.source == ChangeSource.K8S_AUDIT and r.object_name == "configmap/ledger-limits"
+        for r in non_git_ledger
+    )
+
+    rules = RulesReasoningAdapter()
+    proposal = asyncio.run(
+        rules.step(
+            {
+                "service": "configmap/ledger-limits",
+                "target_service": "configmap/ledger-limits",
+                "response_flags": [],
+                "metric_ids": ["MET-K-503"],
+                "log_ids": ["LOG-K-1"],
+                "span_ids": [bundle.traces[0].span_id],
+                "revisions": _revisions_to_dicts(bundle.revisions),
+            },
+            allowed_tools=("propose_attribution", "request_human_review"),
+            remaining_budget={"steps": 4},
+        )
+    )
+    assert proposal.needs_review is False
+    assert proposal.attribution is not None
+    assert proposal.attribution.object_name == "configmap/ledger-limits"
+    assert proposal.attribution.object_kind == "ConfigMap"

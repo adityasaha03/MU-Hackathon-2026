@@ -188,6 +188,35 @@ def load_scenario_bundle(
                 samples=(MetricSample(timestamp=ts, value=float(item.get("value", 0.0))),),
             )
         )
+    step_seconds = int(window.get("step_seconds", 60)) if isinstance(window, dict) else 60
+    for item in data.get("counters", []):
+        if not isinstance(item, dict):
+            continue
+        raw_labels = {str(k): str(v) for k, v in item.get("labels", {}).items()}
+        svc = (
+            raw_labels.get("destination_service")
+            or raw_labels.get("service")
+            or raw_labels.get("source_workload")
+            or "unknown"
+        )
+        samples = tuple(
+            MetricSample(
+                timestamp=(window_start + timedelta(seconds=idx * step_seconds)).astimezone(UTC),
+                value=float(val),
+            )
+            for idx, val in enumerate(item.get("values", ()))
+            if val is not None
+        )
+        if samples:
+            metrics.append(
+                MetricSeries(
+                    metric_name=str(item.get("name", "unknown")),
+                    service=svc,
+                    labels=dict(raw_labels),
+                    raw_labels=raw_labels,
+                    samples=samples,
+                )
+            )
 
     # 3. Log lines (baseline + advanced otlp.logs)
     logs = parse_logs(data, window_start, allowed_services, unknown_ids)
