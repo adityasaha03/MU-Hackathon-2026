@@ -28,12 +28,12 @@ Expose the FastAPI application (`2` replicas behind HAProxy) implementing 6-role
 - Uses `app/core/` domain engines (`B01`, `B03`) and `app/adapters/storage/` (`B02`) via dependency injection configured in `app/bootstrap/`.
 
 ## Tasks
-- [ ] Implement `app/api/auth.py` with 6 seeded roles (`sre`, `platform_engineer`, `service_owner`, `engineering_manager`, `viewer`, `security_reviewer`), token signing/verification, `POST /auth/switch-role`, and `GET /auth/me`.
-- [ ] Implement `app/api/validation.py` and global exception handlers producing exact §12 `{ "error": ..., "message": ..., "detail": ... }` envelopes (`401`, `403`, `404`, `409`, `422`, `503`).
-- [ ] Implement `app/api/routes/read.py`: `GET /services`, `GET /slo` (with exclusions, overlaps, counterfactuals, 4 paired burn tiers), `PUT /slo/{service}` (recomputes from stored data without re-ingestion), `GET /observations`, `GET /incidents`, `GET /incidents/{id}`, `PATCH /incidents/{id}`, `GET /history/{entity_id}`, `GET /events?after={seq}`.
-- [ ] Implement `app/api/routes/health.py` (`/health/live`, `/health/ready` returning `503` if Postgres is down).
-- [ ] Configure `infra/haproxy/haproxy.cfg` balancing `api-1` and `api-2` using `option httpchk GET /health/ready`.
-- [ ] Write `tests/contract/test_api_rbac_and_read_routes.py` verifying all RBAC matrix rules (`viewer` `403` on writes, `401` unauthenticated, `404` unknown ID, `PUT /slo/{service}` recomputation) and unskipping applicable `tests/contract/test_mandated_api.py` checks.
+- [x] Implement `app/api/auth.py` with 6 seeded roles (`sre`, `platform_engineer`, `service_owner`, `engineering_manager`, `viewer`, `security_reviewer`), token signing/verification, `POST /auth/switch-role`, and `GET /auth/me`.
+- [x] Implement `app/api/validation.py` and global exception handlers producing exact §12 `{ "error": ..., "message": ..., "detail": ... }` envelopes (`401`, `403`, `404`, `409`, `422`, `503`).
+- [x] Implement `app/api/routes/read.py`: `GET /services`, `GET /slo` (with exclusions, overlaps, counterfactuals, 4 paired burn tiers), `PUT /slo/{service}` (recomputes from stored data without re-ingestion), `GET /observations`, `GET /incidents`, `GET /incidents/{id}`, `PATCH /incidents/{id}`, `GET /history/{entity_id}`, `GET /events?after={seq}`.
+- [x] Implement `app/api/routes/health.py` (`/health/live`, `/health/ready` returning `503` if Postgres is down).
+- [x] Configure `infra/haproxy/haproxy.cfg` balancing `api-1` and `api-2` using `option httpchk GET /health/ready`.
+- [x] Write `tests/contract/test_api_rbac_and_read_routes.py` verifying all RBAC matrix rules (`viewer` `403` on writes, `401` unauthenticated, `404` unknown ID, `PUT /slo/{service}` recomputation) and unskipping applicable `tests/contract/test_mandated_api.py` checks.
 
 ## Done when
 - `uv run pytest tests/architecture tests/contract/test_api_rbac_and_read_routes.py` passes `100%`

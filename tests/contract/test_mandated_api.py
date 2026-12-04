@@ -58,6 +58,39 @@ def test_distinct_409_error_codes_and_section_12_shape() -> None:
     """Unskipped in B06/B10: verify APPROVAL_REQUIRED, INVALID_STATE_TRANSITION, etc."""
 
 
-@pytest.mark.skip(reason="pending B06/B10")
 def test_rbac_viewer_403_on_mutating_endpoints() -> None:
     """Unskipped in B06: viewer role receives 403 naming required permission & holder."""
+    from app.adapters.storage.postgres import PostgresDatabase
+    from app.api.main import create_app
+    from fastapi.testclient import TestClient
+
+    db = PostgresDatabase(prefer_pooled=False)
+    try:
+        with TestClient(create_app(db=db)) as client:
+            token_resp = client.post("/auth/switch-role", json={"role": Role.VIEWER.value})
+            assert token_resp.status_code == 200
+            headers = {"Authorization": f"Bearer {token_resp.json()['token']}"}
+
+            patch_res = client.patch(
+                "/incidents/INC-UNKNOWN",
+                headers=headers,
+                json={"severity": "SEV-1", "reason": "test"},
+            )
+            assert patch_res.status_code == 403
+            patch_body = patch_res.json()
+            assert patch_body["error"] == ErrorCode.FORBIDDEN.value
+            assert "incident:change_severity" in patch_body["detail"]
+            assert "sre" in patch_body["detail"]
+
+            slo_res = client.put(
+                "/slo/payments-api",
+                headers=headers,
+                json={"objective": "0.99"},
+            )
+            assert slo_res.status_code == 403
+            slo_body = slo_res.json()
+            assert slo_body["error"] == ErrorCode.FORBIDDEN.value
+            assert "slo:write" in slo_body["detail"]
+            assert "platform_engineer" in slo_body["detail"]
+    finally:
+        db.dispose()
