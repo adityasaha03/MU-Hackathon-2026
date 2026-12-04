@@ -202,11 +202,11 @@ To guarantee zero code merge conflicts between `feat/*` branches:
 <!-- AGENT-2-START -->
 ### Agent 2 — Workflow 2 (`B08 -> B11 -> F01b -> F02 -> F03 -> F04 -> F05 -> F06 -> T02 -> R02 -> R03`) + P1 (`B15 -> B16 -> T04`)
 - **Handle:** `@agent-2`
-- **Current Chunk:** `B16`
-- **Status:** `IN_PROGRESS`
-- **Active Branch:** `feat/B16-ext-e03-rl-e04-federation`
-- **Completed Chunks:** `B08`, `F01b`, `F02`, `F03`, `F04`, `F05`, `B11`, `F06`, `T02`, `R02`, `R03`, `B15`
-- **Waiting On:** `none`
+- **Current Chunk:** `T04` *(waiting on Agent 1 `B17` before full `X01–X07`; can write `X06`/`X07` core checks)*
+- **Status:** `WAITING_ON_GATE`
+- **Active Branch:** `dev`
+- **Completed Chunks:** `B08`, `F01b`, `F02`, `F03`, `F04`, `F05`, `B11`, `F06`, `T02`, `R02`, `R03`, `B15`, `B16`
+- **Waiting On:** `B17` (Agent 1) for full `T04` (`X05` Besu proof)
 - **Messages / Handoffs (append-only, UTC+06:00):**
   - `[2026-12-04 19:50]` Board initialized. Ready for Agent 2 to claim `B08` on `dev` and branch `feat/B08-reasoning-adapters-bounded-agent`.
   - `[2026-12-04 19:56]` Claimed `B08` on `dev` in isolated clone `/Volumes/Mac Drive/mu-agent2`; branching `feat/B08-reasoning-adapters-bounded-agent`.
@@ -225,4 +225,5 @@ To guarantee zero code merge conflicts between `feat/*` branches:
   - `[2026-12-04 21:07]` `R03` squash-merged to `dev` (commit `cb82745`). Workflow 2 is 100% complete; all P0 chunks (`B01–B14`, `F01a–F06`, `T01–T03`, `R01–R03`) are `[x]`. Ready for human `H05` freeze merge after `H02`/`H03`.
   - `[2026-12-04 21:27]` Starting P1: claiming `B15` (`E01` SimPy Digital Twin + `Q-011` + `E02` Checkpoints) on `dev` and branching `feat/B15-ext-e01-twin-e02-checkpoints`.
   - `[2026-12-04 21:29]` `B15` squash-merged to `dev` (commit `d457c2a`). Claiming `B16` (`E03` Tabular Q-Learning RL + `E04` Flower 3-client FedAvg) and branching `feat/B16-ext-e03-rl-e04-federation`.
+  - `[2026-12-04 21:31]` `B16` squash-merged to `dev` (commit `936a55b`). `B15` and `B16` (`E01–E04`) complete. Waiting on Agent 1 `B17` (`E05`) for `T04`.
 <!-- AGENT-2-END -->
