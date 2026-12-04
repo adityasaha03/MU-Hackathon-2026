@@ -85,8 +85,8 @@
 | [x] | T03 | Mandatory §19 Chaos & HA Failover suite (kill API replica, Worker, OTel Collector, LLM mid-incident) | P0 | B12, B14 | none | 75m | Lane C | @agent-1 | `docs/plan/testing/T03-chaos-and-ha-failover.md` |
 | [ ] | T04 | `X01–X07` P1 extension integration proofs & `TG01–TG12` P2 tests (if B18 built) | P1 | B15, B16, B17, T02 | none | 60m | Lane B | | `docs/plan/testing/T04-extension-integration-suite.md` |
 | [x] | R01 | 5 ADRs (`docs/adr/`) + C4 Context & Container diagrams (`docs/c4/`) | P0 | B14 | none | 60m | Lane A | @agent-1 | `docs/plan/release/R01-adrs-and-c4-diagrams.md` |
-| [~] | R02 | `docs/TECHNICAL_DOCUMENTATION.md` & `docs/SECURITY_SELF_ASSESSMENT.md` (written from verified code & test output) | P0 | T02, T03 | none | 60m | Lane B | @agent-2 | `docs/plan/release/R02-tech-and-security-docs.md` |
-| [ ] | R03 | Root `README.md`, `.env.example`, clean workstation reproduction check & freeze readiness (`§15`) | P0 | T02, T03, R01, R02 | none | 60m | Lane D | | `docs/plan/release/R03-readme-and-freeze-check.md` |
+| [x] | R02 | `docs/TECHNICAL_DOCUMENTATION.md` & `docs/SECURITY_SELF_ASSESSMENT.md` (written from verified code & test output) | P0 | T02, T03 | none | 60m | Lane B | @agent-2 | `docs/plan/release/R02-tech-and-security-docs.md` |
+| [~] | R03 | Root `README.md`, `.env.example`, clean workstation reproduction check & freeze readiness (`§15`) | P0 | T02, T03, R01, R02 | none | 60m | Lane D | @agent-2 | `docs/plan/release/R03-readme-and-freeze-check.md` |
 
 ## 7. Lane Queues & Capacity vs Time Left (18.5h remaining as of 16:00 Dec 4)
 
