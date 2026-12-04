@@ -33,7 +33,7 @@ Compute honest edge SLIs from both `request_observations` and `metric_series`, t
 - [x] Implement 4-tier paired-window ladder (`1h+5m @ 14.4x`, `6h+30m @ 6x`, `24h+2h @ 3x`, `72h+6h @ 1x`) in `app/core/policies/burn_ladder.py` requiring both windows burning together, computing coverage %, and labeling 5-minute fixture 1h assumption explicitly (Errata #5: `11.8x` with 55 clean prior minutes).
 - [x] Implement R8 72h 1-minute counter evaluator: counter-reset aware delta (`curr < prev` -> reset), scrape-gap detection (`missing interval` -> `NO_DATA_GAP` alert, never false zero), route `p99` latency SLI (detecting queueing before first 503), per-merchant SLI (`M-1007` 100% failure inside healthy aggregate), low-traffic guard, and `Occurrences` vs `Timeslices` mode.
 - [x] Implement validated `export_openslo_yaml` and `export_prometheus_rules_yaml` reflecting dynamic `SLOConfig` changes (e.g. `99.9% -> 99%`).
-- [ ] Write thorough unit tests across all 3 test files covering A–D math (Errata #1 & #4), zero denominator, config change `99.9% -> 99%`, resets, gaps, `M-1007`, low-traffic guard, and latency-only breach (Case N).
+- [x] Write thorough unit tests across all 3 test files covering A–D math (Errata #1 & #4), zero denominator, config change `99.9% -> 99%`, resets, gaps, `M-1007`, low-traffic guard, and latency-only breach (Case N).
 
 ## Done when
 - `pytest tests/architecture tests/unit/test_sli_slo.py tests/unit/test_burn_rate_ladder.py tests/unit/test_advanced_slo_72h.py` passes `100%`

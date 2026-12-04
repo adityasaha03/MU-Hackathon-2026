@@ -13,8 +13,11 @@ from app.core.domain.models import ExclusionRule, RequestObservation
 class ExclusionSpec(Protocol):
     """Specification interface for a configurable SLI exclusion rule."""
 
-    rule_id: str
-    description: str
+    @property
+    def rule_id(self) -> str: ...
+
+    @property
+    def description(self) -> str: ...
 
     def matches(self, obs: RequestObservation) -> bool: ...
 

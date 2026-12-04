@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime, timedelta
@@ -73,7 +74,7 @@ def _p99(values: Sequence[float]) -> Decimal:
     if not values:
         return Decimal("0")
     ordered = sorted(values)
-    idx = min(len(ordered) - 1, max(0, int(round(0.99 * (len(ordered) - 1)))))
+    idx = min(len(ordered) - 1, max(0, round(0.99 * (len(ordered) - 1))))
     return Decimal(str(round(ordered[idx], 3)))
 
 
@@ -116,7 +117,7 @@ def evaluate_72h_counters(
     resets = 0
     gaps: list[datetime] = []
 
-    for prev, curr in zip(ordered, ordered[1:], strict=False):
+    for prev, curr in itertools.pairwise(ordered):
         delta_sec = int((curr.timestamp - prev.timestamp).total_seconds())
         if delta_sec > expected_interval_seconds:
             gaps.append(prev.timestamp + timedelta(seconds=expected_interval_seconds))
@@ -225,9 +226,7 @@ def evaluate_from_requests(
             start=b,
             end=b + timedelta(minutes=1),
             eligible=_dedup_customer_requests(items)[1],
-            failed=(
-                _dedup_customer_requests(items)[1] - _dedup_customer_requests(items)[0]
-            ),
+            failed=(_dedup_customer_requests(items)[1] - _dedup_customer_requests(items)[0]),
         )
         for b, items in sorted(by_min.items())
     ]
@@ -242,9 +241,7 @@ def evaluate_from_requests(
     allowed_fraction = Decimal("1") - slo_config.objective
     budget_allowance = Decimal(rolling_window_requests) * allowed_fraction
     budget_consumed_frac = (
-        Decimal(failed_eligible) / budget_allowance
-        if budget_allowance > 0
-        else Decimal("0")
+        Decimal(failed_eligible) / budget_allowance if budget_allowance > 0 else Decimal("0")
     )
     budget_remaining_frac = max(Decimal("0"), Decimal("1") - budget_consumed_frac)
 
@@ -323,7 +320,7 @@ def evaluate_from_metrics(
             continue
         is_error = int(series.labels.get("http.response.status_code", "200")) >= 500
         for sample in series.samples:
-            val = int(round(sample.value))
+            val = round(sample.value)
             bucket = sample.timestamp.replace(second=0, microsecond=0)
             entry = by_ts.setdefault(bucket, [0, 0])
             entry[0] += val

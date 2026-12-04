@@ -147,7 +147,7 @@ def evaluate_burn_ladder(
             )
             missing_mins = max(0.0, 60.0 - observed_mins)
             if missing_mins > 0:
-                prior_reqs = int(round(missing_mins * 60.0 * assume_clean_prior_rps))
+                prior_reqs = round(missing_mins * 60.0 * assume_clean_prior_rps)
                 assumptions.append(
                     f"Tier {tier.tier} (1h): assumed {missing_mins:.0f}m clean prior "
                     f"at {assume_clean_prior_rps} req/s (+{prior_reqs:,} requests)"
@@ -168,10 +168,7 @@ def evaluate_burn_ladder(
             slo_config.objective,
             slo_config.budgeting_strategy,
         )
-        firing = (
-            long_burn >= tier.burn_rate_threshold
-            and short_burn >= tier.burn_rate_threshold
-        )
+        firing = long_burn >= tier.burn_rate_threshold and short_burn >= tier.burn_rate_threshold
         evaluations.append(
             TierEvaluation(
                 tier=tier.tier,
@@ -195,6 +192,11 @@ def evaluate_burn_ladder(
 def export_openslo_yaml(slo_config: SLOConfig) -> str:
     """Export SLOConfig as a validated OpenSLO v1 YAML document."""
     pct = (slo_config.objective * Decimal("100")).normalize()
+    method = (
+        "Occurrences"
+        if slo_config.budgeting_strategy == BudgetingStrategy.OCCURRENCES
+        else "Timeslices"
+    )
     return (
         "apiVersion: openslo/v1\n"
         "kind: SLO\n"
@@ -202,8 +204,7 @@ def export_openslo_yaml(slo_config: SLOConfig) -> str:
         f"  name: {slo_config.service}-availability\n"
         "spec:\n"
         f"  service: {slo_config.service}\n"
-        "  budgetingMethod: "
-        f"{'Occurrences' if slo_config.budgeting_strategy == BudgetingStrategy.OCCURRENCES else 'Timeslices'}\n"
+        f"  budgetingMethod: {method}\n"
         "  objectives:\n"
         "    - displayName: Edge Availability\n"
         f"      target: {slo_config.objective}\n"
@@ -228,9 +229,9 @@ def export_prometheus_rules_yaml(slo_config: SLOConfig) -> str:
             [
                 f"      - alert: {slo_config.service}_slo_tier_{t.tier}_{t.name}",
                 (
-                    f'        expr: (sli:error_ratio:rate{t.long_window_minutes}m'
+                    f"        expr: (sli:error_ratio:rate{t.long_window_minutes}m"
                     f'{{service="{slo_config.service}"}} / {allowed} >= {t.burn_rate_threshold}) '
-                    f'and (sli:error_ratio:rate{t.short_window_minutes}m'
+                    f"and (sli:error_ratio:rate{t.short_window_minutes}m"
                     f'{{service="{slo_config.service}"}} / {allowed} >= {t.burn_rate_threshold})'
                 ),
                 "        labels:",
